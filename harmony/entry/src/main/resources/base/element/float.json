@@ -1,0 +1,148 @@
+{
+  "float": [
+    {
+      "name": "fs_display",
+      "value": "40fp"
+    },
+    {
+      "name": "lh_display",
+      "value": "48fp"
+    },
+    {
+      "name": "fs_h1",
+      "value": "24fp"
+    },
+    {
+      "name": "lh_h1",
+      "value": "32fp"
+    },
+    {
+      "name": "fs_h2",
+      "value": "20fp"
+    },
+    {
+      "name": "lh_h2",
+      "value": "28fp"
+    },
+    {
+      "name": "fs_h3",
+      "value": "16fp"
+    },
+    {
+      "name": "lh_h3",
+      "value": "22fp"
+    },
+    {
+      "name": "fs_body",
+      "value": "16fp"
+    },
+    {
+      "name": "lh_body",
+      "value": "26fp"
+    },
+    {
+      "name": "fs_body_sm",
+      "value": "14fp"
+    },
+    {
+      "name": "lh_body_sm",
+      "value": "20fp"
+    },
+    {
+      "name": "fs_caption",
+      "value": "12fp"
+    },
+    {
+      "name": "lh_caption",
+      "value": "16fp"
+    },
+    {
+      "name": "fs_label",
+      "value": "10fp"
+    },
+    {
+      "name": "lh_label",
+      "value": "14fp"
+    },
+    {
+      "name": "radius_group",
+      "value": "20vp"
+    },
+    {
+      "name": "radius_card",
+      "value": "16vp"
+    },
+    {
+      "name": "radius_input",
+      "value": "12vp"
+    },
+    {
+      "name": "radius_tag",
+      "value": "8vp"
+    },
+    {
+      "name": "radius_pill",
+      "value": "999vp"
+    },
+    {
+      "name": "space_0",
+      "value": "0vp"
+    },
+    {
+      "name": "space_1",
+      "value": "4vp"
+    },
+    {
+      "name": "space_2",
+      "value": "8vp"
+    },
+    {
+      "name": "space_3",
+      "value": "12vp"
+    },
+    {
+      "name": "space_4",
+      "value": "16vp"
+    },
+    {
+      "name": "space_5",
+      "value": "24vp"
+    },
+    {
+      "name": "space_6",
+      "value": "32vp"
+    },
+    {
+      "name": "space_7",
+      "value": "48vp"
+    },
+    {
+      "name": "layout_rail",
+      "value": "80vp"
+    },
+    {
+      "name": "layout_sidebar",
+      "value": "248vp"
+    },
+    {
+      "name": "layout_reading_max",
+      "value": "640vp"
+    },
+    {
+      "name": "layout_content_max",
+      "value": "1120vp"
+    },
+    {
+      "name": "assistant_md",
+      "value": "360vp"
+    },
+    {
+      "name": "assistant_lg",
+      "value": "340vp"
+    },
+    {
+      "name": "assistant_xl",
+      "value": "380vp"
+    }
+  ]
+}

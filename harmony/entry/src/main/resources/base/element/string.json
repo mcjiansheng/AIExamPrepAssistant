@@ -1,0 +1,16 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "满格：AI 备考助手"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "用课件和老师的重点生成复习计划和模拟试卷"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "满格"
+    }
+  ]
+}

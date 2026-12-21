@@ -1,0 +1,132 @@
+{
+  "color": [
+    {
+      "name": "start_window_background",
+      "value": "#000000"
+    },
+    {
+      "name": "bg_page",
+      "value": "#000000"
+    },
+    {
+      "name": "bg_surface",
+      "value": "#1C1C1E"
+    },
+    {
+      "name": "bg_sunken",
+      "value": "#2C2C2E"
+    },
+    {
+      "name": "bg_raised",
+      "value": "#2C2C2E"
+    },
+    {
+      "name": "text_primary",
+      "value": "#E6FFFFFF"
+    },
+    {
+      "name": "text_secondary",
+      "value": "#99FFFFFF"
+    },
+    {
+      "name": "text_tertiary",
+      "value": "#61FFFFFF"
+    },
+    {
+      "name": "line",
+      "value": "#14FFFFFF"
+    },
+    {
+      "name": "line_strong",
+      "value": "#29FFFFFF"
+    },
+    {
+      "name": "accent",
+      "value": "#317AF7"
+    },
+    {
+      "name": "accent_soft",
+      "value": "#33317AF7"
+    },
+    {
+      "name": "on_accent",
+      "value": "#FFFFFF"
+    },
+    {
+      "name": "danger",
+      "value": "#FF5B45"
+    },
+    {
+      "name": "danger_soft",
+      "value": "#2EFF5B45"
+    },
+    {
+      "name": "warning",
+      "value": "#FF8A3D"
+    },
+    {
+      "name": "warning_soft",
+      "value": "#2EFF8A3D"
+    },
+    {
+      "name": "success",
+      "value": "#2DB47A"
+    },
+    {
+      "name": "success_soft",
+      "value": "#332DB47A"
+    },
+    {
+      "name": "scrim",
+      "value": "#8F000000"
+    },
+    {
+      "name": "mastery_new",
+      "value": "#5C626B"
+    },
+    {
+      "name": "mastery_shaky",
+      "value": "#F5B453"
+    },
+    {
+      "name": "mastery_mastered",
+      "value": "#2DB47A"
+    },
+    {
+      "name": "mark_emphasis",
+      "value": "#E6FFFFFF"
+    },
+    {
+      "name": "course_0",
+      "value": "#3A6FF7"
+    },
+    {
+      "name": "course_1",
+      "value": "#7B5CF0"
+    },
+    {
+      "name": "course_2",
+      "value": "#E0559A"
+    },
+    {
+      "name": "course_3",
+      "value": "#1AA6B7"
+    },
+    {
+      "name": "course_4",
+      "value": "#5E6AD2"
+    },
+    {
+      "name": "course_5",
+      "value": "#D9734E"
+    },
+    {
+      "name": "course_6",
+      "value": "#8C6E54"
+    },
+    {
+      "name": "course_7",
+      "value": "#5B7083"
+    }
+  ]
+}

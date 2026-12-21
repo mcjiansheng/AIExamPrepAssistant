@@ -27,6 +27,8 @@ v0 可继续用 `python3 server/app.py --mock-model` 启动。两个版本默认
 
 新前端 `client/`：`cd client && npm install && npm run dev`，打开 [127.0.0.1:5173](http://127.0.0.1:5173)。没有服务端 v1 时自动使用浏览器内的演示后端；演示账号、测试命令见 `client/README.md`。
 
+鸿蒙端 `harmony/`（ArkTS / ArkUI）：用 DevEco Studio 打开，需要 HarmonyOS 6.0.2（API 22）；构建、连接服务端和与原版的差异见 `harmony/README.md`。
+
 ## 目录
 
 | 位置 | 内容 |
@@ -42,6 +44,7 @@ v0 可继续用 `python3 server/app.py --mock-model` 启动。两个版本默认
 | `schema/` | 数据结构 v0.2 和校验脚本 |
 | `docs/接口合同/` | 后端 API 合同：v0.1（`api-v0.md`）、v1.1（`api-v1.md`）和样例 |
 | `client/` | 新前端（TypeScript + React + Vite）：满格 P0 页面和按合同 v1 实现的浏览器内演示后端，见 `client/README.md` |
+| `harmony/` | 鸿蒙原生客户端（ArkTS / ArkUI），按 `client/` 移植，见 `harmony/README.md` |
 | `web/` | v0 WebUI，已被 `client/` 取代，删除前需用户确认 |
 | `server/` | FastAPI + SQLite 多用户服务端 v1、单用户服务端 v0 和离线测试 |
 | `docs/实施记录/` | 已完成任务的过程与验证记录 |
@@ -58,3 +61,4 @@ v0 可继续用 `python3 server/app.py --mock-model` 启动。两个版本默认
 |---|---|
 | Claude | 设计（含产品设计 v1、核心流程细节、接口合同 v1）、文档、开发（WebUI 前端、`client/` 新前端与演示后端、v0.1 后端修复）、测试（前端走查、端到端测试） |
 | Codex | 设计、文档、开发（服务端 v0、v1 与前端联调）、测试 |
+| QoderCN | 开发（鸿蒙端 ArkTS / ArkUI 适配 `harmony/`）、文档 |

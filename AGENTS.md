@@ -16,7 +16,7 @@ AI 备考助手：用课件和老师的重点生成复习计划和模拟试卷�
 
 除非任务另有说明，宣布完成前满足以下各项，并在回复中给出实际运行的命令和结果，不凭推断声称通过。没有运行的项写“未验证”和原因。
 
-- 改到鸿蒙端（`<鸿蒙工程目录>/`，工程创建后填入）：
+- 改到鸿蒙端（`harmony/`）：
   - `<构建命令，候选：ohpm install && hvigorw assembleHap -p buildMode=debug；第一次跑通后替换>` 通过。
   - 改界面时在 DevEco 模拟器上运行，截图存 `local/证据/`。
   - 用了不熟悉的 ArkTS/ArkUI 接口时，在回复里给出依据（官方文档或 DevEco 类型提示），不凭记忆。
@@ -69,7 +69,7 @@ AI 备考助手：用课件和老师的重点生成复习计划和模拟试卷�
 - `docs/实施记录/`：已完成任务的过程与验证记录。
 - `docs/协作/`：任务合同、验证者提示词、实施记录、本地交接的模板。大任务（跨会话、改接口、同时涉及两端、描述含糊）先写任务合同。
 - `server/`：多用户 v1 用 `python3 -m server.v1 --mock-model` 启动，单用户 v0 用 `python3 server/app.py --mock-model` 启动。全量测试用 `python3 -m unittest discover -s server/tests`。
-- `<鸿蒙工程目录>/`：创建后补上入口。
+- `harmony/`：鸿蒙原生客户端（ArkTS / ArkUI），按 `client/` 移植；构建和差异见 `harmony/README.md`。
 - `local/`：本机内容，不进仓库。
 
 # 状态维护（STATE.md）
