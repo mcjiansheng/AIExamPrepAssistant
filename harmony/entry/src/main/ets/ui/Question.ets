@@ -273,7 +273,7 @@ export struct Verdict {
     Column() {
       if (this.graded()) {
         Row({ space: 8 }) {
-          Icon({ name: this.icon(), size: 20, tone: this.tone() })
+          Icon({ name: this.icon(), dim: 20, tone: this.tone() })
           Text(this.label())
             .fontSize(16)
             .lineHeight(24)
@@ -469,7 +469,7 @@ export struct HintCard {
 
   build() {
     Row({ space: 12 }) {
-      Icon({ name: 'hint', size: 20, tone: this.level === 3 ? 'accent' : 'warning' })
+      Icon({ name: 'hint', dim: 20, tone: this.level === 3 ? 'accent' : 'warning' })
       Column({ space: 2 }) {
         Txt({ text: this.title(), variant: 'caption', tone: 'secondary', weight: 500 })
         Txt({ text: this.text, variant: 'bodySm', tone: 'primary' })

@@ -168,9 +168,9 @@ export struct PagePreview {
   build() {
     if (!this.hasPage()) {
       Column({ space: 12 }) {
-        Skeleton({ height: 20, width: '60%' })
-        Skeleton({ height: 14 })
-        Skeleton({ height: 14, width: '80%' })
+        Skeleton({ boxHeight: 20, boxWidth: '60%' })
+        Skeleton({ boxHeight: 14 })
+        Skeleton({ boxHeight: 14, boxWidth: '80%' })
       }
       .width('100%')
       .aspectRatio(4 / 3)
@@ -190,7 +190,7 @@ export struct PagePreview {
       .border({ width: 1, color: $r('app.color.line') })
       .clip(true)
       .accessibilityText(this.accessText())
-      .clickEffect(this.to !== '' ? { level: ClickEffectLevel.LIGHT, scale: 0.98 } : { level: ClickEffectLevel.NONE, scale: 1 })
+      .clickEffect(this.to !== '' ? { level: ClickEffectLevel.LIGHT, scale: 0.98 } : { level: ClickEffectLevel.LIGHT, scale: 1 })
       .onClick(() => this.open())
     }
   }
@@ -316,7 +316,7 @@ export struct PageBrowser {
       .align(Alignment.Start)
 
       if (this.loading && this.cur === null) {
-        Skeleton({ height: 320, radius: 16 })
+        Skeleton({ boxHeight: 320, radius: 16 })
       } else {
         PagePreview({ page: this.cur, quote: this.quote })
       }

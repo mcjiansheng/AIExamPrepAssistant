@@ -120,8 +120,8 @@ export struct TaskCard {
         .width(36)
         .height(36)
         .borderRadius(10)
-        .backgroundColor(isDone() ? $r('app.color.bg_sunken') : courseColorRes(this.color))
-        .opacity(isDone() ? 0.6 : 0.14)
+        .backgroundColor(this.isDone() ? $r('app.color.bg_sunken') : courseColorRes(this.color))
+        .opacity(this.isDone() ? 0.6 : 0.14)
         .justifyContent(FlexAlign.Center)
 
         Column({ space: 2 }) {
@@ -170,7 +170,7 @@ export struct TaskCard {
 
       if (this.menu.length > 0) {
         Row() {
-          IconBtn({ icon: 'more', size: 'md', label: this.labelMore, onTap: () => {} })
+          IconBtn({ icon: 'more', btnSize: 'md', label: this.labelMore, onTap: () => {} })
         }
         .bindMenu(this.menuItems())
       }
@@ -240,7 +240,7 @@ export struct CountdownPill {
       if (this.countdown.urgent) {
         Row().width(8).height(8).borderRadius(4).backgroundColor('#D9FFFFFF')
       } else {
-        CourseDot({ color: this.countdown.color, size: 8 })
+        CourseDot({ color: this.countdown.color, dim: 8 })
       }
       Text(this.countdown.name)
         .fontSize(fsOf('bodySm'))

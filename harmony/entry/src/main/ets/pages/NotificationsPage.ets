@@ -5,7 +5,7 @@ import { data, errorText, nav, ui } from '../store/Stores';
 import { ago } from '../common/Format';
 import { str } from '../common/Strings';
 import { Btn, EmptyState, ErrorView, gutter, PageHead, Skeleton } from '../ui/Kit';
-import { ListItem } from '../ui/List';
+import { ItemRow } from '../ui/List';
 
 @ComponentV2
 export struct NotificationsPage {
@@ -120,13 +120,13 @@ export struct NotificationsPage {
                 },
               })
             } else if (this.loading && this.list === null) {
-              Skeleton({ height: 160, radius: 20 })
+              Skeleton({ boxHeight: 160, radius: 20 })
             } else if (this.items().length === 0) {
               EmptyState({ icon: 'bell', title: '没有通知' })
             } else {
               Column() {
                 ForEach(this.items(), (n: Notification, i: number) => {
-                  ListItem({
+                  ItemRow({
                     title: n.title,
                     subtitle: this.subOf(n),
                     icon: this.iconOf(n),

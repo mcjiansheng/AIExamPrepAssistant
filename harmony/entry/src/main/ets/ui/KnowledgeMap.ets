@@ -28,12 +28,12 @@ export struct KpCell {
   @Param level: string = 'none';
   @Param current: boolean = false;
   @Param changed: boolean = false;
-  @Param size: number = 14;
+  @Param dim: number = 14;
   @Param labelText: string = '';
   @Event onTap: () => void = () => {};
-  @Local scale: number = 1;
+  @Local zoom: number = 1;
 
-  outlineColor(): ResourceColor {
+  outlineRes(): ResourceColor {
     if (this.current) return $r('app.color.accent');
     return $r('app.color.mark_emphasis');
   }
@@ -42,10 +42,10 @@ export struct KpCell {
     Stack({ alignContent: Alignment.Center }) {
       if (this.current || this.level === 'emphasized' || this.level === 'conflict') {
         Row()
-          .width(this.size + 6)
-          .height(this.size + 6)
-          .borderRadius(this.size * 0.25 + 2)
-          .border({ width: 2, color: this.outlineColor() })
+          .width(this.dim + 6)
+          .height(this.dim + 6)
+          .borderRadius(this.dim * 0.25 + 2)
+          .border({ width: 2, color: this.outlineRes() })
       }
       Stack({ alignContent: Alignment.Center }) {
         if (this.level === 'excluded') {
@@ -63,15 +63,15 @@ export struct KpCell {
           .height('100%')
         } else if (this.state === 'learned') {
           Row()
-            .width(this.size * 0.3)
-            .height(this.size * 0.3)
-            .borderRadius(this.size * 0.15)
+            .width(this.dim * 0.3)
+            .height(this.dim * 0.3)
+            .borderRadius(this.dim * 0.15)
             .backgroundColor($r('app.color.mastery_new'))
         }
       }
-      .width(this.size)
-      .height(this.size)
-      .borderRadius(this.size * 0.25)
+      .width(this.dim)
+      .height(this.dim)
+      .borderRadius(this.dim * 0.25)
       .clip(true)
       .border({
         width: 1.5,
@@ -80,16 +80,16 @@ export struct KpCell {
       })
     }
     .opacity(this.level === 'excluded' ? 0.35 : 1)
-    .scale({ x: this.scale, y: this.scale })
+    .scale({ x: this.zoom, y: this.zoom })
     .accessibilityText(this.labelText !== '' ? this.labelText : '知识点')
     .onAppear(() => {
       if (this.changed) {
         this.getUIContext().animateTo({ duration: 280, curve: curves.springMotion(0.3, 0.55) }, () => {
-          this.scale = 1.25;
+          this.zoom = 1.25;
         });
         setTimeout(() => {
           this.getUIContext().animateTo({ duration: 320, curve: curves.springMotion(0.3, 0.55) }, () => {
-            this.scale = 1;
+            this.zoom = 1;
           });
         }, 300);
       }
@@ -196,7 +196,7 @@ export struct KnowledgeMap {
                 level: kp.level,
                 current: kp.id === this.current,
                 changed: this.isChanged(kp.id),
-                size: this.cellSize(),
+                dim: this.cellSize(),
                 labelText: cellLabel(kp),
                 onTap: () => {
                   nav.go(`/c/${this.courseId}/kp/${kp.id}`);
@@ -228,37 +228,37 @@ export struct MapLegend {
   build() {
     Flex({ wrap: FlexWrap.Wrap, alignItems: ItemAlign.Center }) {
       Row({ space: 6 }) {
-        KpCell({ state: 'new', level: 'none', size: 12 })
+        KpCell({ state: 'new', level: 'none', dim: 12 })
         Text('未学').fontSize(fsOf('caption')).fontColor($r('app.color.text_secondary'))
       }
       .margin({ right: 14, bottom: 6 })
       .alignItems(VerticalAlign.Center)
       Row({ space: 6 }) {
-        KpCell({ state: 'learned', level: 'none', size: 12 })
+        KpCell({ state: 'learned', level: 'none', dim: 12 })
         Text('学过').fontSize(fsOf('caption')).fontColor($r('app.color.text_secondary'))
       }
       .margin({ right: 14, bottom: 6 })
       .alignItems(VerticalAlign.Center)
       Row({ space: 6 }) {
-        KpCell({ state: 'shaky', level: 'none', size: 12 })
+        KpCell({ state: 'shaky', level: 'none', dim: 12 })
         Text('不稳').fontSize(fsOf('caption')).fontColor($r('app.color.text_secondary'))
       }
       .margin({ right: 14, bottom: 6 })
       .alignItems(VerticalAlign.Center)
       Row({ space: 6 }) {
-        KpCell({ state: 'mastered', level: 'none', size: 12 })
+        KpCell({ state: 'mastered', level: 'none', dim: 12 })
         Text('掌握').fontSize(fsOf('caption')).fontColor($r('app.color.text_secondary'))
       }
       .margin({ right: 14, bottom: 6 })
       .alignItems(VerticalAlign.Center)
       Row({ space: 6 }) {
-        KpCell({ state: 'new', level: 'emphasized', size: 12 })
+        KpCell({ state: 'new', level: 'emphasized', dim: 12 })
         Text('老师强调').fontSize(fsOf('caption')).fontColor($r('app.color.text_secondary'))
       }
       .margin({ right: 14, bottom: 6 })
       .alignItems(VerticalAlign.Center)
       Row({ space: 6 }) {
-        KpCell({ state: 'new', level: 'excluded', size: 12 })
+        KpCell({ state: 'new', level: 'excluded', dim: 12 })
         Text('不考').fontSize(fsOf('caption')).fontColor($r('app.color.text_secondary'))
       }
       .margin({ right: 14, bottom: 6 })

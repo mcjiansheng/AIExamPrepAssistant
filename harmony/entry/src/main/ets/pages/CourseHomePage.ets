@@ -8,7 +8,7 @@ import { startSession, startTask, confirmMock } from '../features/Start';
 import { MockSheet } from '../features/today/TodayParts';
 import { Btn, EmptyState, ErrorView, fsOf, gutter, Icon, IconBtn, lhOf, Ring, SectionHead, Skeleton } from '../ui/Kit';
 import { KnowledgeMap, MapLegend, MapSkeleton } from '../ui/KnowledgeMap';
-import { ListItem } from '../ui/List';
+import { ItemRow } from '../ui/List';
 import { TaskCard } from '../ui/TaskCard';
 
 class EntryDef {
@@ -166,7 +166,7 @@ export struct CourseHomePage {
     if (this.home !== null) {
       Row({ space: 16 }) {
         Stack({ alignContent: Alignment.Center }) {
-          Ring({ value: this.ratio() * 100, size: 80, stroke: 7, tone: 'mastered' })
+          Ring({ value: this.ratio() * 100, dim: 80, stroke: 7, tone: 'mastered' })
           Text(`${this.percentNum()}%`)
             .fontSize(fsOf('h3'))
             .fontWeight(FontWeight.Bold)
@@ -261,7 +261,7 @@ export struct CourseHomePage {
           Btn({
             label: str.actionStartQuick,
             variant: 'primary',
-            size: 'sm',
+            btnSize: 'sm',
             icon: 'quick',
             onTap: () => {
               void this.quick();
@@ -293,7 +293,7 @@ export struct CourseHomePage {
         .padding({ left: 16, right: 16, top: 14, bottom: 6 })
 
         ForEach(this.weak(), (k: KpBrief, i: number) => {
-          ListItem({
+          ItemRow({
             title: k.title,
             subtitle: k.chapter_title,
             icon: 'mistakes',
@@ -313,7 +313,7 @@ export struct CourseHomePage {
   @Builder
   entryCard(e: EntryDef) {
     Column({ space: 6 }) {
-      Icon({ name: e.icon, size: 20, tone: 'accent' })
+      Icon({ name: e.icon, dim: 20, tone: 'accent' })
       Text(e.label)
         .fontSize(fsOf('bodySm'))
         .fontWeight(FontWeight.Medium)
@@ -395,7 +395,7 @@ export struct CourseHomePage {
       })
     } else if (this.home === null) {
       Column({ space: 16 }) {
-        Skeleton({ height: 96, radius: 20 })
+        Skeleton({ boxHeight: 96, radius: 20 })
         MapSkeleton({ count: 40 })
       }
       .width('100%')

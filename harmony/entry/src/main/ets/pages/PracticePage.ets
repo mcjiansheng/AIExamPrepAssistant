@@ -8,7 +8,7 @@ import { startSession } from '../features/Start';
 import { confirmDialog } from '../ui/Dialogs';
 import { iconRes } from '../ui/Icons';
 import { Btn, Chip, EmptyState, ErrorView, fsOf, gutter, Icon, lhOf, PageHead, SectionHead, Skeleton } from '../ui/Kit';
-import { ListItem } from '../ui/List';
+import { ItemRow } from '../ui/List';
 
 class PracticeEntry {
   key: string = '';
@@ -260,7 +260,7 @@ struct PracticeInner {
       Row() {
         Icon({
           name: this.busyKey === e.key ? 'hourglass' : e.icon,
-          size: 24,
+          dim: 24,
           tone: e.lead ? 'onAccent' : 'accent',
         })
           .layoutWeight(1)
@@ -313,7 +313,7 @@ struct PracticeInner {
       Flex({ wrap: FlexWrap.Wrap }) {
         ForEach([0, 1, 2, 3], (i: number) => {
           Column() {
-            Skeleton({ height: 132, radius: 20 })
+            Skeleton({ boxHeight: 132, radius: 20 })
           }
           .width(this.compact() ? '100%' : '50%')
           .padding({ right: this.compact() ? 0 : 12, bottom: 12 })
@@ -345,7 +345,7 @@ struct PracticeInner {
           Column() {
             ForEach(this.history(), (x: SessionSummary, i: number) => {
               Row() {
-                ListItem({
+                ItemRow({
                   title: x.title,
                   subtitle: this.historySub(x),
                   icon: this.kindIcon(x.kind),
@@ -395,7 +395,7 @@ struct PracticeInner {
           Scroll() {
             Column() {
               ForEach(this.courses, (c: Course, i: number) => {
-                ListItem({
+                ItemRow({
                   title: c.name,
                   subtitle: c.days_left !== null ? `还有 ${c.days_left} 天考试` : '',
                   divider: i > 0,

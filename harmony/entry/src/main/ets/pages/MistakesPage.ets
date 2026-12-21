@@ -113,7 +113,7 @@ struct MistakeCard {
           Btn({
             label: str.practiceRedo,
             variant: 'secondary',
-            size: 'sm',
+            btnSize: 'sm',
             icon: 'retry',
             loading: this.busy,
             onTap: () => {
@@ -126,7 +126,7 @@ struct MistakeCard {
           Btn({
             label: str.practiceSimilar,
             variant: 'neutral',
-            size: 'sm',
+            btnSize: 'sm',
             onTap: () => {
               void this.doSimilar();
             },
@@ -137,7 +137,7 @@ struct MistakeCard {
           Btn({
             label: str.practiceRemove,
             variant: 'text',
-            size: 'sm',
+            btnSize: 'sm',
             onTap: () => this.remove(),
           })
         }
@@ -261,9 +261,9 @@ export struct MistakesPage {
       })
     } else if (this.loading && this.list === null) {
       Column({ space: 12 }) {
-        Skeleton({ height: 140, radius: 16 })
-        Skeleton({ height: 140, radius: 16 })
-        Skeleton({ height: 140, radius: 16 })
+        Skeleton({ boxHeight: 140, radius: 16 })
+        Skeleton({ boxHeight: 140, radius: 16 })
+        Skeleton({ boxHeight: 140, radius: 16 })
       }
       .width('100%')
     } else if (this.items().length === 0) {

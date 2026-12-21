@@ -7,8 +7,8 @@ import { str } from '../../common/Strings';
 import { confirmDialog } from '../../ui/Dialogs';
 import { iconRes } from '../../ui/Icons';
 import { MiniMap } from '../../ui/KnowledgeMap';
-import { ListItem } from '../../ui/List';
-import { Btn, Chip, courseColorRes, Field, fsOf, IconBtn, lhOf, Notice, ProgressBar, SegOption, Segmented, Skeleton, Stepper, Tag } from '../../ui/Kit';
+import { ItemRow } from '../../ui/List';
+import { Btn, Chip, courseColorRes, Field, fsOf, IconBtn, lhOf, Notice, ProgressBar, SegOption, Segmented, Skeleton, NumStepper, Tag } from '../../ui/Kit';
 
 export function readinessText(course: Course): string {
   const mastered = course.readiness.mastered;
@@ -88,7 +88,7 @@ export struct ConfirmIngestNotice {
       Btn({
         label: str.courseStartOrganize,
         variant: 'primary',
-        size: 'sm',
+        btnSize: 'sm',
         loading: this.busy,
         onTap: () => {
           void this.start();
@@ -149,7 +149,7 @@ export struct OrganizingNotice {
         Btn({
           label: str.aiTitle,
           variant: 'primary',
-          size: 'sm',
+          btnSize: 'sm',
           icon: 'key',
           onTap: () => this.connect(),
         })
@@ -320,7 +320,7 @@ export struct CourseCard {
           .alignItems(VerticalAlign.Bottom)
         }
         Row() {
-          IconBtn({ icon: 'more', size: 'md', label: str.actionMore, onTap: () => {} })
+          IconBtn({ icon: 'more', btnSize: 'md', label: str.actionMore, onTap: () => {} })
         }
         .bindMenu(this.menuItems())
       }
@@ -335,7 +335,7 @@ export struct CourseCard {
           label: `${this.course.name}知识点地图缩略`,
         })
       } else {
-        Skeleton({ height: 24, radius: 12 })
+        Skeleton({ boxHeight: 24, radius: 12 })
       }
 
       if (this.organizing()) {
@@ -424,10 +424,10 @@ export struct CourseSettingsSheet {
       const nextName = trimmed !== '' ? trimmed : this.course.name;
       const cap: number | null = this.auto ? null : this.cap;
       const res = await applyChange(() => updateCourse(this.course.id, {
-        name: nextName,
-        exam_date: this.date !== '' ? this.date : null,
-        daily_cap_min: cap,
-        color: this.color,
+        'name': nextName,
+        'exam_date': this.date !== '' ? this.date : null,
+        'daily_cap_min': cap,
+        'color': this.color,
       }));
       if (res !== null) this.onClose();
     } finally {
@@ -507,7 +507,7 @@ export struct CourseSettingsSheet {
             onChange: (v: string) => this.setCapMode(v),
           })
           if (!this.auto) {
-            Stepper({
+            NumStepper({
               value: this.cap,
               min: 15,
               max: 300,
@@ -555,14 +555,14 @@ export struct CourseSettingsSheet {
       .alignItems(HorizontalAlign.Start)
 
       Column() {
-        ListItem({
+        ItemRow({
           title: str.focusFormat,
           subtitle: '题型、题量、时长',
           icon: 'mock',
           trailing: 'chevron',
           onTap: () => this.openFormat(),
         })
-        ListItem({
+        ItemRow({
           title: '删除课程',
           icon: 'trash',
           iconTone: 'danger',
@@ -596,7 +596,7 @@ export struct CourseSettingsSheet {
             .fontWeight(FontWeight.Medium)
             .fontColor($r('app.color.text_primary'))
             .layoutWeight(1)
-          IconBtn({ icon: 'close', size: 'sm', label: str.actionClose, onTap: () => this.onClose() })
+          IconBtn({ icon: 'close', btnSize: 'sm', label: str.actionClose, onTap: () => this.onClose() })
         }
         .width('100%')
         .alignItems(VerticalAlign.Center)
@@ -611,7 +611,7 @@ export struct CourseSettingsSheet {
         Btn({
           label: str.actionSave,
           variant: 'primary',
-          size: 'md',
+          btnSize: 'md',
           fill: true,
           loading: this.busy,
           onTap: () => {

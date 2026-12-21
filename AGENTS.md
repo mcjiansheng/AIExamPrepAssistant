@@ -17,7 +17,7 @@ AI 备考助手：用课件和老师的重点生成复习计划和模拟试卷�
 除非任务另有说明，宣布完成前满足以下各项，并在回复中给出实际运行的命令和结果，不凭推断声称通过。没有运行的项写“未验证”和原因。
 
 - 改到鸿蒙端（`harmony/`）：
-  - `<构建命令，候选：ohpm install && hvigorw assembleHap -p buildMode=debug；第一次跑通后替换>` 通过。
+  - 在 `harmony/` 下 `ohpm install && hvigorw assembleHap -p buildMode=debug` 通过（DevEco 的 `tools/node`、`tools/ohpm/bin`、`tools/hvigor/bin` 在 `PATH`，`DEVECO_SDK_HOME` 指向 DevEco 的 `sdk`）。
   - 改界面时在 DevEco 模拟器上运行，截图存 `local/证据/`。
   - 用了不熟悉的 ArkTS/ArkUI 接口时，在回复里给出依据（官方文档或 DevEco 类型提示），不凭记忆。
   - 没有真机，注明“未在真机验证”。

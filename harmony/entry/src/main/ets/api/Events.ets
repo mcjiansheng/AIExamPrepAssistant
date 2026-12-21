@@ -76,7 +76,7 @@ export function connectEvents(token: string, cb: EventsCallbacks): () => void {
       if (delay > 1000) cb.onReconnect();
       delay = 1000;
     });
-    const header: Record<string, string> = { Accept: 'text/event-stream' };
+    const header: Record<string, string> = { 'Accept': 'text/event-stream' };
     const options: http.HttpRequestOptions = {
       method: http.RequestMethod.GET,
       header: header,

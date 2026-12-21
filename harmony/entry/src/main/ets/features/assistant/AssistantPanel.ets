@@ -6,7 +6,7 @@ import { Card, ChatContext, Connection, MemoryItem, Message, Models, Ref, Thread
 import { chatContextOf, ContextChip, data, errorText, nav, ui } from '../../store/Stores';
 import { str } from '../../common/Strings';
 import { RefChip } from '../../ui/Blocks';
-import { Btn, Chip, fsOf, Icon, IconBtn, lhOf, RichText, Skeleton } from '../../ui/Kit';
+import { Btn, Chip, fsOf, Icon, IconBtn, lhOf, RichTxt, Skeleton } from '../../ui/Kit';
 
 class CommandItem {
   cmd: string = '';
@@ -353,7 +353,7 @@ export struct AssistantPanel {
     this.modelOpen = false;
     if (this.activeId === '') return;
     try {
-      await updateThread(this.activeId, { model: value });
+      await updateThread(this.activeId, { 'model': value });
       data.invalidate(['threads']);
     } catch (e) {
       ui.toast(errorText(e), 'danger');
@@ -364,7 +364,7 @@ export struct AssistantPanel {
     this.historyOpen = false;
     try {
       const cid = ui.context.course_id !== undefined ? ui.context.course_id : null;
-      const t = await createThread({ course_id: cid, title: str.assistantNewThread });
+      const t = await createThread({ 'course_id': cid, 'title': str.assistantNewThread });
       data.invalidate(['threads']);
       ui.setThread(t.id);
       await this.refreshAll();
@@ -484,7 +484,7 @@ export struct AssistantPanel {
       if (this.historyOpen) {
         ForEach(this.threadList, (t: Thread) => {
           Row({ space: 8 }) {
-            Icon({ name: this.threadIcon(t), size: 16, tone: 'secondary' })
+            Icon({ name: this.threadIcon(t), dim: 16, tone: 'secondary' })
             Text(this.threadLabel(t))
               .fontSize(fsOf('bodySm'))
               .fontColor($r('app.color.text_primary'))
@@ -500,7 +500,7 @@ export struct AssistantPanel {
           .onClick(() => this.pickExisting(t.id))
         }, (t: Thread) => `th-${t.id}`)
         Row({ space: 8 }) {
-          Icon({ name: 'compose', size: 16, tone: 'accent' })
+          Icon({ name: 'compose', dim: 16, tone: 'accent' })
           Text(str.assistantNewThread)
             .fontSize(fsOf('bodySm'))
             .fontColor($r('app.color.accent'))
@@ -518,7 +518,7 @@ export struct AssistantPanel {
       if (this.modelOpen) {
         ForEach(this.modelChoices(), (m: ModelChoice) => {
           Row({ space: 8 }) {
-            Icon({ name: m.value === this.currentModelText() ? 'check' : 'bot', size: 16, tone: 'secondary' })
+            Icon({ name: m.value === this.currentModelText() ? 'check' : 'bot', dim: 16, tone: 'secondary' })
             Text(m.label)
               .fontSize(fsOf('bodySm'))
               .fontColor($r('app.color.text_primary'))
@@ -549,7 +549,7 @@ export struct AssistantPanel {
     Row({ space: 2 }) {
       IconBtn({
         icon: 'thread',
-        size: 'sm',
+        btnSize: 'sm',
         label: str.assistantHistory,
         onTap: () => {
           this.historyOpen = !this.historyOpen;
@@ -569,7 +569,7 @@ export struct AssistantPanel {
         if (this.modelChoices().length > 1) {
           IconBtn({
             icon: 'bot',
-            size: 'sm',
+            btnSize: 'sm',
             label: `${str.assistantModel}：${this.currentModelText()}`,
             onTap: () => {
               this.modelOpen = !this.modelOpen;
@@ -590,13 +590,13 @@ export struct AssistantPanel {
         }
       }
       if (this.activeId !== '') {
-        IconBtn({ icon: 'expand', label: '全屏打开', size: 'sm', onTap: () => this.expand() })
+        IconBtn({ icon: 'expand', label: '全屏打开', btnSize: 'sm', onTap: () => this.expand() })
       }
       if (this.canCollapse) {
-        IconBtn({ icon: 'panelClose', label: '收起助手', size: 'sm', onTap: () => this.onCollapse() })
+        IconBtn({ icon: 'panelClose', label: '收起助手', btnSize: 'sm', onTap: () => this.onCollapse() })
       }
       if (this.canClose && !this.embedded) {
-        IconBtn({ icon: 'close', label: str.actionClose, size: 'sm', onTap: () => this.onClose() })
+        IconBtn({ icon: 'close', label: str.actionClose, btnSize: 'sm', onTap: () => this.onClose() })
       }
     }
     .width('100%')
@@ -637,7 +637,7 @@ export struct AssistantPanel {
   @Builder
   memoryRow(item: MemoryItem) {
     Row({ space: 6 }) {
-      Icon({ name: 'brain', size: 16, tone: 'secondary' })
+      Icon({ name: 'brain', dim: 16, tone: 'secondary' })
       Text(str.remembered(item.text))
         .fontSize(fsOf('caption'))
         .lineHeight(lhOf('caption'))
@@ -656,7 +656,7 @@ export struct AssistantPanel {
       Column({ space: 10 }) {
         if (this.toolSummary(m) !== '') {
           Row({ space: 6 }) {
-            Icon({ name: 'check', size: 16, tone: 'tertiary' })
+            Icon({ name: 'check', dim: 16, tone: 'tertiary' })
             Text(this.toolSummary(m))
               .fontSize(fsOf('caption'))
               .fontColor($r('app.color.text_tertiary'))
@@ -666,7 +666,7 @@ export struct AssistantPanel {
           .alignItems(VerticalAlign.Center)
         }
         if (m.text !== '') {
-          RichText({ text: m.text, variant: 'bodySm' })
+          RichTxt({ text: m.text, variant: 'bodySm' })
         }
         if (m.refs.length > 0) {
           this.refsRow(m.refs)
@@ -698,7 +698,7 @@ export struct AssistantPanel {
     Column({ space: 10 }) {
       if (live.tools.length > 0) {
         Row({ space: 6 }) {
-          Icon({ name: live.hasRunning() ? 'hourglass' : 'check', size: 16, tone: 'tertiary' })
+          Icon({ name: live.hasRunning() ? 'hourglass' : 'check', dim: 16, tone: 'tertiary' })
           Text(this.liveToolsText(live))
             .fontSize(fsOf('caption'))
             .fontColor(live.hasRunning() ? $r('app.color.accent') : $r('app.color.text_tertiary'))
@@ -710,7 +710,7 @@ export struct AssistantPanel {
       if (live.text !== '' || !live.done) {
         Column({ space: 4 }) {
           if (live.text !== '') {
-            RichText({ text: live.text, variant: 'bodySm' })
+            RichTxt({ text: live.text, variant: 'bodySm' })
           }
           if (!live.done) {
             Row()
@@ -734,7 +734,7 @@ export struct AssistantPanel {
       }, (item: MemoryItem) => `lm-${item.id}`)
       if (live.hasError) {
         Row({ space: 6 }) {
-          Icon({ name: 'warning', size: 16, tone: 'danger' })
+          Icon({ name: 'warning', dim: 16, tone: 'danger' })
           Text(live.errorMessage)
             .fontSize(fsOf('bodySm'))
             .fontColor($r('app.color.danger'))
@@ -751,14 +751,14 @@ export struct AssistantPanel {
   @Builder
   failedView(f: FailedSend) {
     Row({ space: 8 }) {
-      Icon({ name: 'warning', size: 16, tone: 'danger' })
+      Icon({ name: 'warning', dim: 16, tone: 'danger' })
       Text(str.assistantUnsent)
         .fontSize(fsOf('bodySm'))
         .fontColor($r('app.color.danger'))
       Btn({
         label: str.assistantResend,
         variant: 'text',
-        size: 'sm',
+        btnSize: 'sm',
         onTap: () => this.send(f.text, f.command, ''),
       })
     }
@@ -829,7 +829,7 @@ export struct AssistantPanel {
                 .textOverflow({ overflow: TextOverflow.Ellipsis })
                 .constraintSize({ maxWidth: 180 })
               Row() {
-                Icon({ name: 'close', size: 14, tone: 'accent' })
+                Icon({ name: 'close', dim: 14, tone: 'accent' })
               }
               .width(20)
               .height(20)
@@ -904,8 +904,8 @@ export struct AssistantPanel {
         Column({ space: 20 }) {
           if (this.loading && this.messages().length === 0) {
             Column({ space: 12 }) {
-              Skeleton({ height: 40, width: '70%', radius: 16 })
-              Skeleton({ height: 64, radius: 16 })
+              Skeleton({ boxHeight: 40, boxWidth: '70%', radius: 16 })
+              Skeleton({ boxHeight: 64, radius: 16 })
             }
             .width('100%')
           }

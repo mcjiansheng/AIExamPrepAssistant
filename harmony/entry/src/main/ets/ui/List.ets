@@ -1,9 +1,9 @@
-// 列表行、分组标题（移植自 client/src/ui/Surfaces.tsx 的 ListItem / Group）。需要自定义右侧控件（菜单、按钮等）的行在页面里手写。
+// 列表行、分组标题（移植自 client/src/ui/Surfaces.tsx 的 ItemRow / Group）。需要自定义右侧控件（菜单、按钮等）的行在页面里手写。
 import { iconRes } from './Icons';
 import { fsOf, lhOf, Tag } from './Kit';
 
 @ComponentV2
-export struct ListItem {
+export struct ItemRow {
   @Param title: string = '';
   @Param subtitle: string = '';
   @Param icon: string = '';
@@ -132,7 +132,7 @@ export struct ListItem {
   }
 }
 
-/** 分组容器：背景表面色、圆角 20、裁切（内部放 ListItem 或自定义行） */
+/** 分组容器：背景表面色、圆角 20、裁切（内部放 ItemRow 或自定义行） */
 @ComponentV2
 export struct GroupHead {
   @Param title: string = '';

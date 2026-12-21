@@ -5,7 +5,7 @@ import { prefs } from '../../store/Prefs';
 import { applyChange, breakpoint, data, isCompactBp, nav } from '../../store/Stores';
 import { str, basisText, sessionKindText } from '../../common/Strings';
 import { ago, addDaysIso, duration, relativeDay, shortDate, todayIso, weekday } from '../../common/Format';
-import { Btn, Chip, courseColorRes, fsOf, Icon, IconBtn, lhOf, Ring, Skeleton, Stepper } from '../../ui/Kit';
+import { Btn, Chip, courseColorRes, fsOf, Icon, IconBtn, lhOf, Ring, Skeleton, NumStepper } from '../../ui/Kit';
 
 const BRIEF_KEY = 'fullgrid.brief.hidden';
 const PRESETS: number[] = [30, 60, 90, 120, 180, 240];
@@ -29,13 +29,13 @@ export struct Briefing {
   build() {
     if (!this.hidden && this.text !== '') {
       Row({ space: 10 }) {
-        Icon({ name: 'assistant', size: 18, tone: 'accent' })
+        Icon({ name: 'assistant', dim: 18, tone: 'accent' })
         Text(this.text)
           .fontSize(fsOf('bodySm'))
           .lineHeight(22)
           .fontColor($r('app.color.text_primary'))
           .layoutWeight(1)
-        IconBtn({ icon: 'close', size: 'sm', label: '收起简报', onTap: () => this.close() })
+        IconBtn({ icon: 'close', btnSize: 'sm', label: '收起简报', onTap: () => this.close() })
       }
       .width('100%')
       .padding({ left: 14, right: 6, top: 10, bottom: 10 })
@@ -71,7 +71,7 @@ export struct ResumeCard {
   build() {
     Row({ space: 12 }) {
       Row() {
-        Icon({ name: this.resume.kind === 'kp' ? 'learn' : 'play', size: 20, tone: 'accent' })
+        Icon({ name: this.resume.kind === 'kp' ? 'learn' : 'play', dim: 20, tone: 'accent' })
       }
       .width(44)
       .height(44)
@@ -103,7 +103,7 @@ export struct ResumeCard {
       .layoutWeight(1)
       .alignItems(HorizontalAlign.Start)
 
-      Icon({ name: 'chevronRight', size: 18, tone: 'tertiary' })
+      Icon({ name: 'chevronRight', dim: 18, tone: 'tertiary' })
     }
     .width('100%')
     .padding(16)
@@ -134,7 +134,7 @@ export struct TasksHeader {
   build() {
     Row({ space: 12 }) {
       Stack({ alignContent: Alignment.Center }) {
-        Ring({ value: this.ratio(), size: 44, stroke: 5, tone: 'accent' })
+        Ring({ value: this.ratio(), dim: 44, stroke: 5, tone: 'accent' })
         Text(`${this.progress.done}/${this.progress.total}`)
           .fontSize(fsOf('caption'))
           .fontWeight(FontWeight.Medium)
@@ -156,7 +156,7 @@ export struct TasksHeader {
       .layoutWeight(1)
       .alignItems(HorizontalAlign.Start)
 
-      Btn({ label: str.todayAdjust, variant: 'text', size: 'sm', icon: 'clock', onTap: () => this.onAdjust() })
+      Btn({ label: str.todayAdjust, variant: 'text', btnSize: 'sm', icon: 'clock', onTap: () => this.onAdjust() })
     }
     .width('100%')
     .alignItems(VerticalAlign.Center)
@@ -221,7 +221,7 @@ export struct TimeSheet {
               .fontSize(fsOf('body'))
               .fontColor($r('app.color.text_secondary'))
               .layoutWeight(1)
-            Stepper({ value: this.value, min: 15, max: 600, step: 15, format: 'duration', onChange: (v: number) => { this.value = v; } })
+            NumStepper({ value: this.value, min: 15, max: 600, step: 15, format: 'duration', onChange: (v: number) => { this.value = v; } })
           }
           .width('100%')
           .alignItems(VerticalAlign.Center)
@@ -230,7 +230,7 @@ export struct TimeSheet {
         .padding({ left: 24, right: 24, top: 8, bottom: 24 })
 
         Row() {
-          Btn({ label: str.actionConfirm, variant: 'primary', size: 'lg', fill: true, loading: this.busy, onTap: () => { void this.save(); } })
+          Btn({ label: str.actionConfirm, variant: 'primary', btnSize: 'lg', fill: true, loading: this.busy, onTap: () => { void this.save(); } })
         }
         .width('100%')
         .padding({ left: 24, right: 24, bottom: 20 })
@@ -312,7 +312,7 @@ export struct WeekOverview {
     Column({ space: 8 }) {
       if (this.schedule === null) {
         ForEach([0, 1, 2, 3], (i: number) => {
-          Skeleton({ height: 32, radius: 8 })
+          Skeleton({ boxHeight: 32, radius: 8 })
         }, (i: number) => `wk-sk-${i}`)
       } else {
         ForEach(this.schedule.days, (d: ScheduleDay) => {
@@ -356,7 +356,7 @@ export struct WeekOverview {
 
             if (d.exams.length > 0) {
               Row({ space: 4 }) {
-                Icon({ name: 'flag', size: 16, tone: 'warning' })
+                Icon({ name: 'flag', dim: 16, tone: 'warning' })
                 Text(d.exams[0].name)
                   .fontSize(fsOf('caption'))
                   .lineHeight(lhOf('caption'))
@@ -379,7 +379,7 @@ export struct WeekOverview {
         }, (d: ScheduleDay) => `${d.date}-${d.minutes_planned}-${d.minutes_available}-${d.tasks.length}-${d.exams.length}`)
 
         Row() {
-          Btn({ label: str.navSchedule, variant: 'text', size: 'sm', icon: 'chevronRight', onTap: () => nav.go('/schedule') })
+          Btn({ label: str.navSchedule, variant: 'text', btnSize: 'sm', icon: 'chevronRight', onTap: () => nav.go('/schedule') })
         }
         .width('100%')
         .justifyContent(FlexAlign.End)
@@ -407,8 +407,8 @@ export struct AllDone {
   build() {
     Column({ space: 12 }) {
       Stack({ alignContent: Alignment.Center }) {
-        Ring({ value: 100, size: 64, stroke: 6, tone: 'success' })
-        Icon({ name: 'check', size: 28, tone: 'success' })
+        Ring({ value: 100, dim: 64, stroke: 6, tone: 'success' })
+        Icon({ name: 'check', dim: 28, tone: 'success' })
       }
       .accessibilityText('今天的任务全部完成')
 
@@ -501,7 +501,7 @@ export struct MockSheet {
               .lineHeight(lhOf('body'))
               .fontColor($r('app.color.text_secondary'))
           } else {
-            Skeleton({ height: 48, radius: 12 })
+            Skeleton({ boxHeight: 48, radius: 12 })
           }
         }
         .width('100%')

@@ -8,7 +8,7 @@ import { intensityNoteText, intensityText, motionText, str, themeText } from '..
 import { LEGAL, LegalSection } from '../../common/Legal';
 import { confirmDialog } from '../../ui/Dialogs';
 import { AreaField, Btn, ErrorView, Field, fsOf, gutter, IconBtn, lhOf, PageHead, SectionHead, SegOption, Segmented, Skeleton, Tag } from '../../ui/Kit';
-import { ListItem } from '../../ui/List';
+import { ItemRow } from '../../ui/List';
 
 // ---------------- 提醒 ----------------
 
@@ -109,12 +109,12 @@ export struct RemindersPage {
       })
     } else if (this.r === null) {
       Column() {
-        Skeleton({ height: 180, radius: 20 })
+        Skeleton({ boxHeight: 180, radius: 20 })
       }
       .width('100%')
     } else {
       Column() {
-        ListItem({
+        ItemRow({
           icon: 'clock',
           title: str.remDaily,
           subtitle: '提醒今天还剩几项任务',
@@ -136,7 +136,7 @@ export struct RemindersPage {
           .padding({ left: gutter(), right: gutter(), bottom: 12 })
           .alignItems(HorizontalAlign.Start)
         }
-        ListItem({
+        ItemRow({
           icon: 'flag',
           title: str.remExam,
           subtitle: '考前 3 天、前 1 天',
@@ -145,7 +145,7 @@ export struct RemindersPage {
           divider: true,
           onSwitch: (v: boolean) => this.setExamSoon(v),
         })
-        ListItem({
+        ItemRow({
           icon: 'checkCircle',
           title: str.remJobs,
           trailing: 'switch',
@@ -247,13 +247,13 @@ export struct IntensityPage {
   body() {
     if (this.loading && this.s === null) {
       Column() {
-        Skeleton({ height: 160, radius: 20 })
+        Skeleton({ boxHeight: 160, radius: 20 })
       }
       .width('100%')
     } else {
       Column() {
         ForEach(INTENSITIES, (v: string, i: number) => {
-          ListItem({
+          ItemRow({
             title: intensityText(v),
             subtitle: intensityNoteText(v),
             trailing: 'check',
@@ -378,7 +378,7 @@ export struct AppearancePage {
   body() {
     if (this.loading && this.s === null) {
       Column() {
-        Skeleton({ height: 220, radius: 20 })
+        Skeleton({ boxHeight: 220, radius: 20 })
       }
       .width('100%')
     } else {
@@ -387,7 +387,7 @@ export struct AppearancePage {
           SectionHead({ title: '颜色' })
           Column() {
             ForEach(THEMES, (v: string, i: number) => {
-              ListItem({
+              ItemRow({
                 icon: this.themeIcon(v),
                 title: themeText(v),
                 trailing: 'check',
@@ -410,7 +410,7 @@ export struct AppearancePage {
           SectionHead({ title: '动态效果' })
           Column() {
             ForEach(MOTIONS, (v: string, i: number) => {
-              ListItem({
+              ItemRow({
                 title: this.motionLabel(v),
                 trailing: 'check',
                 checked: this.currentMotion() === v,
@@ -542,14 +542,14 @@ export struct AssistantSettingsPage {
   body() {
     if (this.loading && this.s === null) {
       Column() {
-        Skeleton({ height: 220, radius: 20 })
+        Skeleton({ boxHeight: 220, radius: 20 })
       }
       .width('100%')
     } else {
       Column({ space: 20 }) {
         if (this.s !== null) {
           Column() {
-            ListItem({
+            ItemRow({
               icon: 'brain',
               title: '记住我的习惯',
               subtitle: '作息、偏好、难点，只记你说过的或作答里明确的',
@@ -560,7 +560,7 @@ export struct AssistantSettingsPage {
                 this.set(p);
               },
             })
-            ListItem({
+            ItemRow({
               icon: 'hint',
               title: '卡住时主动提示',
               subtitle: '同一题停留 3 分钟，或连续答错 2 次',
@@ -572,7 +572,7 @@ export struct AssistantSettingsPage {
                 this.set(p);
               },
             })
-            ListItem({
+            ItemRow({
               icon: 'assistant',
               title: '每日简报',
               subtitle: '每天第一次打开时，今天页顶部的两三句话',
@@ -600,7 +600,7 @@ export struct AssistantSettingsPage {
               }
               .layoutWeight(1)
               Row() {
-                Btn({ label: '清空', variant: 'text', size: 'sm', onTap: () => this.askClear() })
+                Btn({ label: '清空', variant: 'text', btnSize: 'sm', onTap: () => this.askClear() })
               }
             }
             .width('100%')
@@ -612,11 +612,11 @@ export struct AssistantSettingsPage {
           Column() {
             if (this.memories === null) {
               Column() {
-                Skeleton({ height: 56 })
+                Skeleton({ boxHeight: 56 })
               }
               .padding(12)
             } else if (this.items().length === 0) {
-              ListItem({ title: '还没有记住任何事', trailing: 'none', clickable: false })
+              ItemRow({ title: '还没有记住任何事', trailing: 'none', clickable: false })
             } else {
               ForEach(this.items(), (m: MemoryItem, i: number) => {
                 Column() {
@@ -628,7 +628,7 @@ export struct AssistantSettingsPage {
                   }
                   Row({ space: 4 }) {
                     Row() {
-                      ListItem({
+                      ItemRow({
                         title: m.text,
                         subtitle: this.sourceText(m),
                         trailing: 'none',
@@ -641,7 +641,7 @@ export struct AssistantSettingsPage {
                       IconBtn({
                         icon: 'trash',
                         label: `忘记：${m.text}`,
-                        size: 'sm',
+                        btnSize: 'sm',
                         bg: 'none',
                         onTap: () => this.forgetOne(m),
                       })
@@ -784,14 +784,14 @@ export struct AccountPage {
   body() {
     Column({ space: 16 }) {
       Column() {
-        ListItem({
+        ItemRow({
           icon: 'phone',
           title: str.accountPhone,
           value: this.phone(),
           trailing: 'none',
           clickable: false,
         })
-        ListItem({
+        ItemRow({
           icon: 'shield',
           title: str.accountHuawei,
           subtitle: str.accountHuaweiNote,
@@ -812,7 +812,7 @@ export struct AccountPage {
         Column() {
           if (this.loading && this.devices === null) {
             Column() {
-              Skeleton({ height: 56 })
+              Skeleton({ boxHeight: 56 })
             }
             .padding(12)
           } else {
@@ -826,7 +826,7 @@ export struct AccountPage {
                 }
                 Row({ space: 4 }) {
                   Row() {
-                    ListItem({
+                    ItemRow({
                       icon: this.deviceIcon(d.kind),
                       iconTone: 'neutral',
                       title: d.name,
@@ -844,7 +844,7 @@ export struct AccountPage {
                       Btn({
                         label: str.accountSignOutDevice,
                         variant: 'neutral',
-                        size: 'sm',
+                        btnSize: 'sm',
                         onTap: () => {
                           void this.removeDev(d);
                         },
@@ -1076,7 +1076,7 @@ export struct DataPage {
       Column() {
         Row({ space: 4 }) {
           Row() {
-            ListItem({
+            ItemRow({
               icon: 'download',
               title: str.dataExport,
               subtitle: '课程、资料原件、笔记、作答记录、对话',
@@ -1090,7 +1090,7 @@ export struct DataPage {
             Btn({
               label: this.exportLabel(),
               variant: 'secondary',
-              size: 'sm',
+              btnSize: 'sm',
               loading: this.exporting,
               onTap: () => {
                 void this.startExport();
@@ -1130,7 +1130,7 @@ export struct DataPage {
         if (this.deletionAt() !== '') {
           Row({ space: 4 }) {
             Row() {
-              ListItem({
+              ItemRow({
                 icon: 'warning',
                 iconTone: 'danger',
                 title: this.deletionTitle(),
@@ -1145,7 +1145,7 @@ export struct DataPage {
               Btn({
                 label: str.dataRestore,
                 variant: 'secondary',
-                size: 'sm',
+                btnSize: 'sm',
                 onTap: () => {
                   void this.doRestore();
                 },
@@ -1156,7 +1156,7 @@ export struct DataPage {
           .width('100%')
           .alignItems(VerticalAlign.Center)
         } else {
-          ListItem({
+          ItemRow({
             icon: 'trash',
             iconTone: 'danger',
             title: str.dataDelete,
@@ -1192,7 +1192,7 @@ export struct DataPage {
             Btn({
               label: str.actionSave,
               variant: 'secondary',
-              size: 'sm',
+              btnSize: 'sm',
               onTap: () => this.saveBase(),
             })
           }
@@ -1258,7 +1258,7 @@ export struct AboutPage {
   body() {
     Column({ space: 20 }) {
       Column() {
-        ListItem({
+        ItemRow({
           icon: 'info',
           title: str.appName,
           value: 'v0.1 测试版',
@@ -1393,7 +1393,7 @@ export struct FeedbackPage {
       Btn({
         label: str.actionSubmit,
         variant: 'primary',
-        size: 'lg',
+        btnSize: 'lg',
         fill: true,
         loading: this.busy,
         disabled: this.text.trim() === '',

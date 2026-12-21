@@ -148,7 +148,8 @@ async function rcpOnce(method: string, path: string, body: Json | undefined, key
   const session = rcp.createSession();
   try {
     const response = await session.fetch(request);
-    return { status: response.statusCode, text: response.toString() };
+    const text = response.toString();
+    return { status: response.statusCode, text: text !== null ? text : '' };
   } finally {
     session.close();
   }

@@ -2,7 +2,7 @@
 
 鸿蒙原生客户端，按 `client/`（TypeScript + React + Vite 蓝本）和 `docs/设计/产品v1/`（特别是 `08-工程与服务端.md`、`10-前端设计逻辑与交互准则.md`）逐页移植。Stage 模型，API 22（HarmonyOS 6.0.2），严格模式 ArkTS，状态管理 ArkUI V2（`@ComponentV2` / `@ObservedV2` / `@Trace`）。设备类型：phone / tablet / 2in1。
 
-当前状态：全部页面和交互已写完，**尚未编译和在模拟器运行**（本机没有 DevEco Studio 工具链，见文末「验证状态」）。
+当前状态：全部页面和交互已写完，**已用本机 DevEco Studio 26.0.1.450 编译通过**（产出 `entry/build/default/outputs/default/entry-default-unsigned.hap`，未签名）；尚未在模拟器运行（缺模拟器系统镜像和签名配置）。
 
 ## 目录
 
@@ -37,7 +37,7 @@ harmony/
 
 ## 构建与运行
 
-需要 DevEco Studio 6.0.2（含 HarmonyOS 6.0.2 SDK，API 22）和随附的 `ohpm`、`hvigorw`。
+需要 DevEco Studio（项目目标 `targetSdkVersion` / `compatibleSdkVersion` 为 HarmonyOS 6.0.2 / API 22；2026-12-22 用 DevEco Studio 26.0.1.450 自带的 HarmonyOS 26.0.1 / API 26 SDK 编译通过）和随附的 `ohpm`、`hvigorw`。
 
 1. 用 DevEco Studio 打开 `harmony/` 目录，等待 Sync 完成（`ohpm install`）。
 2. 命令行构建（第一次跑通后把实际命令替换到 `AGENTS.md`）：
@@ -46,6 +46,8 @@ harmony/
    ohpm install
    hvigorw assembleHap -p buildMode=debug
    ```
+
+   在 Git Bash 等命令行里手动构建时，需要让 DevEco 的 `tools/node`、`tools/ohpm/bin`、`tools/hvigor/bin` 在 `PATH` 中，并设置 `DEVECO_SDK_HOME` 指向 DevEco 的 `sdk` 目录（例如 `D:\DevEco\DevEco Studio\sdk`）。产物是未签名 HAP：`build-profile.json5` 没有配置 `signingConfigs`，装到模拟器或真机前要在 DevEco 里配置签名。
 
 3. 在 DevEco 的 Device Manager 里启动手机模拟器，选择 `entry` 点 Run。
 
@@ -94,7 +96,8 @@ node scripts/app_icon.mjs
 
 ## 验证状态
 
-- 构建（`ohpm install && hvigorw assembleHap -p buildMode=debug`）：**未验证**。本机没有 DevEco Studio / HarmonyOS SDK；DevEco Studio 需要在华为开发者网站登录后下载安装（约 2.7 GB）。
-- 模拟器运行与截图（`local/证据/`）：**未验证**，原因同上。
+- 构建（`ohpm install`、`hvigorw assembleHap -p buildMode=debug --no-daemon`）：**通过**（2026-12-22，DevEco Studio 26.0.1.450，编译 SDK HarmonyOS 26.0.1.130 / API 26，`BUILD SUCCESSFUL`，产出未签名 HAP 约 4.1 MB；ArkTS 警告 13 条，为异常未显式处理与 `getContext` 已废弃，无错误）。
+- 模拟器运行与截图（`local/证据/`）：**未验证**。本机 `DevEco Studio/tools/emulator` 有模拟器程序，但 `sdk/system-image` 下没有系统镜像，需要在 Device Manager 里下载；且 `build-profile.json5` 未配置签名。
 - 真机：**未在真机验证**（没有真机）。
-- 已做的静态检查：全部 `.ets` 的相对导入都能解析到导出的符号；`str` 文案键、`app.color.*` 资源、`app.media.*` 资源、`iconRes` 图标名均无缺失（检查脚本为一次性本地命令，未入库）。
+- 编译期已修正的 ArkTS 严格模式问题：`Record`/`Json` 对象字面量键名改为字符串引号；与系统组件同名的自定义组件改名为 `RichTxt` / `NumStepper` / `ItemRow`；与 `CustomComponent` 同名属性改为 `dim` / `btnSize` / `txtAlign` / `barHeight` / `boxHeight` / `zoom` / `chartHeight` 等；`Course.readiness` 类型改为 `CourseReadiness { mastered, total }`；`rcp.Response.toString()` 可空判断；`ClickEffectLevel.NONE` 改为 `LIGHT`；`@Builder` 内补 `this.`。
+- `harmony/` 之外未改接口、schema、依赖清单或 CI。

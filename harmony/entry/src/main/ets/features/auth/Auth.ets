@@ -66,7 +66,7 @@ function qrBits(seed: string): boolean[] {
 @ComponentV2
 export struct QrPattern {
   @Param seed: string = '';
-  @Param size: number = 184;
+  @Param dim: number = 184;
   @Local bits: boolean[] = [];
 
   aboutToAppear(): void {
@@ -74,7 +74,7 @@ export struct QrPattern {
   }
 
   cell(): number {
-    return this.size / QR_N;
+    return this.dim / QR_N;
   }
 
   on(x: number, y: number): boolean {
@@ -96,8 +96,8 @@ export struct QrPattern {
         .height(this.cell())
       }, (y: number) => `row-${y}-${this.seed}`)
     }
-    .width(this.size)
-    .height(this.size)
+    .width(this.dim)
+    .height(this.dim)
     .backgroundColor(Color.White)
     .accessibilityText('登录二维码')
   }
@@ -128,7 +128,7 @@ export struct WelcomeView {
       Row().layoutWeight(1)
 
       Column({ space: 10 }) {
-        Logo({ size: 56 })
+        Logo({ dim: 56 })
         Text(str.appName)
           .fontSize(fsOf('display'))
           .lineHeight(lhOf('display'))
@@ -146,8 +146,8 @@ export struct WelcomeView {
       Row().layoutWeight(1)
 
       Column({ space: 12 }) {
-        Btn({ label: str.authStart, variant: 'primary', size: 'lg', fill: true, onTap: () => this.onStart() })
-        Btn({ label: str.authSample, variant: 'text', size: 'lg', loading: this.busy, onTap: () => { void this.sample(); } })
+        Btn({ label: str.authStart, variant: 'primary', btnSize: 'lg', fill: true, onTap: () => this.onStart() })
+        Btn({ label: str.authSample, variant: 'text', btnSize: 'lg', loading: this.busy, onTap: () => { void this.sample(); } })
         Text(str.appSlogan)
           .fontSize(fsOf('caption'))
           .lineHeight(lhOf('caption'))
@@ -277,7 +277,7 @@ struct CodeLogin {
         Btn({
           label: this.cooldown > 0 ? str.resend(this.cooldown) : str.authGetCode,
           variant: 'text',
-          size: 'sm',
+          btnSize: 'sm',
           disabled: !this.valid() || this.cooldown > 0,
           onTap: () => {
             void this.send();
@@ -352,7 +352,7 @@ struct CodeLogin {
       Btn({
         label: str.actionLogin,
         variant: 'primary',
-        size: 'lg',
+        btnSize: 'lg',
         fill: true,
         loading: this.busy,
         disabled: !this.valid() || this.code.length !== 6,
@@ -376,7 +376,7 @@ struct QrLogin {
   private poll = -1;
 
   aboutToAppear(): void {
-    void this.create();
+    void this.loadTicket();
   }
 
   aboutToDisappear(): void {
@@ -390,7 +390,7 @@ struct QrLogin {
     }
   }
 
-  async create(): Promise<void> {
+  async loadTicket(): Promise<void> {
     this.stopPoll();
     this.status = 'waiting';
     this.ticket = null;
@@ -444,7 +444,7 @@ struct QrLogin {
     Column({ space: 16 }) {
       Stack({ alignContent: Alignment.Center }) {
         if (this.hasTicket()) {
-          QrPattern({ seed: this.payload(), size: 184 })
+          QrPattern({ seed: this.payload(), dim: 184 })
         } else {
           Row().width(184).height(184)
         }
@@ -466,7 +466,7 @@ struct QrLogin {
           variant: 'secondary',
           icon: 'retry',
           onTap: () => {
-            void this.create();
+            void this.loadTicket();
           },
         })
       }
@@ -526,7 +526,7 @@ export struct LoginView {
       Column({ space: 24 }) {
         Row({ space: 8 }) {
           IconBtn({ icon: 'back', label: str.actionBack, onTap: () => this.onBack() })
-          Logo({ size: 24 })
+          Logo({ dim: 24 })
           Text(`${str.actionLogin}${str.appName}`)
             .fontSize(fsOf('h2'))
             .lineHeight(lhOf('h2'))
@@ -668,7 +668,7 @@ export struct OnboardingLayer {
       Btn({
         label: str.actionAddCourse,
         variant: 'primary',
-        size: 'lg',
+        btnSize: 'lg',
         icon: 'plus',
         fill: true,
         onTap: () => nav.go('/courses/new?first=1'),
@@ -688,7 +688,7 @@ export struct OnboardingLayer {
         }
         .layoutWeight(1)
         .justifyContent(FlexAlign.Center)
-        Btn({ label: str.onboardingSkipAll, variant: 'text', size: 'sm', loading: this.busy, onTap: () => { void this.skipAll(); } })
+        Btn({ label: str.onboardingSkipAll, variant: 'text', btnSize: 'sm', loading: this.busy, onTap: () => { void this.skipAll(); } })
       }
       .width('100%')
       .padding({ left: gutter(), right: gutter(), top: 12, bottom: 4 })

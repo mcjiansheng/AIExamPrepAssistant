@@ -5,7 +5,7 @@ import { data, errorText, nav, session, ui } from '../store/Stores';
 import { duration } from '../common/Format';
 import { intensityText, str, themeText } from '../common/Strings';
 import { Avatar, Btn, ErrorView, fsOf, gutter, lhOf, PageHead, Skeleton } from '../ui/Kit';
-import { ListItem } from '../ui/List';
+import { ItemRow } from '../ui/List';
 
 @ComponentV2
 export struct MePage {
@@ -114,7 +114,7 @@ export struct MePage {
   profileCard() {
     Column({ space: 12 }) {
       Row({ space: 14 }) {
-        Avatar({ name: this.nickname(), size: 52 })
+        Avatar({ name: this.nickname(), dim: 52 })
         Column({ space: 2 }) {
           Text(this.nickname())
             .fontSize(fsOf('h2'))
@@ -135,7 +135,7 @@ export struct MePage {
           Btn({
             label: str.actionLogin,
             variant: 'primary',
-            size: 'sm',
+            btnSize: 'sm',
             onTap: () => this.askLogin(),
           })
         }
@@ -196,8 +196,8 @@ export struct MePage {
       })
     } else if (this.loading && this.stats === null) {
       Column({ space: 16 }) {
-        Skeleton({ height: 120, radius: 20 })
-        Skeleton({ height: 180, radius: 20 })
+        Skeleton({ boxHeight: 120, radius: 20 })
+        Skeleton({ boxHeight: 180, radius: 20 })
       }
       .width('100%')
     } else {
@@ -205,14 +205,14 @@ export struct MePage {
         this.profileCard()
 
         Column() {
-          ListItem({
+          ItemRow({
             icon: 'bot',
             title: str.meAi,
             value: this.connectedName(),
             trailing: 'chevron',
             onTap: () => nav.go('/me/ai'),
           })
-          ListItem({
+          ItemRow({
             icon: 'plugin',
             title: str.mePlugins,
             value: this.enabledCount(),
@@ -220,7 +220,7 @@ export struct MePage {
             divider: true,
             onTap: () => nav.go('/me/plugins'),
           })
-          ListItem({
+          ItemRow({
             icon: 'bell',
             title: str.meReminders,
             trailing: 'chevron',
@@ -235,14 +235,14 @@ export struct MePage {
         .clip(true)
 
         Column() {
-          ListItem({
+          ItemRow({
             icon: 'gauge',
             title: str.meIntensity,
             value: this.intensityValue(),
             trailing: 'chevron',
             onTap: () => nav.go('/me/intensity'),
           })
-          ListItem({
+          ItemRow({
             icon: 'palette',
             title: str.meAppearance,
             value: this.themeValue(),
@@ -250,7 +250,7 @@ export struct MePage {
             divider: true,
             onTap: () => nav.go('/me/appearance'),
           })
-          ListItem({
+          ItemRow({
             icon: 'assistant',
             title: str.meAssistant,
             trailing: 'chevron',
@@ -265,27 +265,27 @@ export struct MePage {
         .clip(true)
 
         Column() {
-          ListItem({
+          ItemRow({
             icon: 'shield',
             title: str.meAccount,
             trailing: 'chevron',
             onTap: () => nav.go('/me/account'),
           })
-          ListItem({
+          ItemRow({
             icon: 'data',
             title: str.meData,
             trailing: 'chevron',
             divider: true,
             onTap: () => nav.go('/me/data'),
           })
-          ListItem({
+          ItemRow({
             icon: 'info',
             title: str.meAbout,
             trailing: 'chevron',
             divider: true,
             onTap: () => nav.go('/me/about'),
           })
-          ListItem({
+          ItemRow({
             icon: 'mail',
             title: str.meFeedback,
             trailing: 'chevron',

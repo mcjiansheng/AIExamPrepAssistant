@@ -126,7 +126,7 @@ struct Index {
             .fontWeight(FontWeight.Medium)
             .fontColor($r('app.color.text_primary'))
             .layoutWeight(1)
-          IconBtn({ icon: 'close', size: 'sm', label: str.actionClose, onTap: () => ui.finishLogin(false) })
+          IconBtn({ icon: 'close', btnSize: 'sm', label: str.actionClose, onTap: () => ui.finishLogin(false) })
         }
         .width('100%')
         .alignItems(VerticalAlign.Center)
@@ -164,7 +164,7 @@ struct Index {
             .fontWeight(FontWeight.Medium)
             .fontColor($r('app.color.text_primary'))
             .layoutWeight(1)
-          IconBtn({ icon: 'close', size: 'sm', label: str.actionClose, onTap: () => ui.finishConnect(false) })
+          IconBtn({ icon: 'close', btnSize: 'sm', label: str.actionClose, onTap: () => ui.finishConnect(false) })
         }
         .width('100%')
         .alignItems(VerticalAlign.Center)
@@ -214,8 +214,8 @@ struct Index {
             .fontColor($r('app.color.text_secondary'))
           Row({ space: 10 }) {
             Row().layoutWeight(1)
-            Btn({ label: str.actionCancel, variant: 'neutral', size: 'md', onTap: () => ui.finishEstimate(false) })
-            Btn({ label: '继续', variant: 'primary', size: 'md', onTap: () => ui.finishEstimate(true) })
+            Btn({ label: str.actionCancel, variant: 'neutral', btnSize: 'md', onTap: () => ui.finishEstimate(false) })
+            Btn({ label: '继续', variant: 'primary', btnSize: 'md', onTap: () => ui.finishEstimate(true) })
           }
           .width('100%')
         }
@@ -242,7 +242,7 @@ struct Index {
       Btn({
         label: str.actionUndo,
         variant: 'secondary',
-        size: 'sm',
+        btnSize: 'sm',
         onTap: () => {
           ui.clearUndo();
           runUndo(undo.id).then(() => {}, (e: Error) => {});
@@ -261,7 +261,7 @@ struct Index {
   toastRow(t: ToastItem) {
     Row({ space: 8 }) {
       if (t.tone === 'danger') {
-        Icon({ name: 'warning', size: 16, tone: 'danger' })
+        Icon({ name: 'warning', dim: 16, tone: 'danger' })
       }
       Text(t.text)
         .fontSize(fsOf('bodySm'))
@@ -283,7 +283,7 @@ struct Index {
       if (ui.offline) {
         Column() {
           Row({ space: 6 }) {
-            Icon({ name: 'offline', size: 14, tone: 'warning' })
+            Icon({ name: 'offline', dim: 14, tone: 'warning' })
             Text(str.stateOffline)
               .fontSize(fsOf('caption'))
               .fontColor($r('app.color.warning'))

@@ -162,7 +162,7 @@ export struct AppShell {
   @Builder
   sideNavItem(item: NavDef) {
     Row({ space: 12 }) {
-      Icon({ name: item.icon, size: 20, tone: this.isActive(item.name) ? 'accent' : 'secondary' })
+      Icon({ name: item.icon, dim: 20, tone: this.isActive(item.name) ? 'accent' : 'secondary' })
       Text(item.label)
         .fontSize(fsOf('bodySm'))
         .fontWeight(this.isActive(item.name) ? FontWeight.Medium : FontWeight.Normal)
@@ -184,7 +184,7 @@ export struct AppShell {
   sideBar() {
     Column() {
       Row({ space: 10 }) {
-        Logo({ size: 28 })
+        Logo({ dim: 28 })
         Text(str.appName)
           .fontSize(fsOf('h3'))
           .fontWeight(FontWeight.Bold)
@@ -210,7 +210,7 @@ export struct AppShell {
           .fontColor($r('app.color.text_tertiary'))
         Row().layoutWeight(1)
         Row() {
-          Icon({ name: 'plus', size: 16, tone: 'accent' })
+          Icon({ name: 'plus', dim: 16, tone: 'accent' })
         }
         .width(28)
         .height(28)
@@ -227,7 +227,7 @@ export struct AppShell {
         Column({ space: 2 }) {
           ForEach(this.courses, (c: Course) => {
             Row({ space: 10 }) {
-              CourseDot({ color: c.color, size: 10 })
+              CourseDot({ color: c.color, dim: 10 })
               Text(c.name)
                 .fontSize(fsOf('bodySm'))
                 .fontColor(this.isCourseActive(c.id) ? $r('app.color.accent') : $r('app.color.text_primary'))
@@ -279,7 +279,7 @@ export struct AppShell {
   rail() {
     Column({ space: 6 }) {
       Row() {
-        Logo({ size: 28 })
+        Logo({ dim: 28 })
       }
       .height(64)
       .justifyContent(FlexAlign.Center)
@@ -287,7 +287,7 @@ export struct AppShell {
       ForEach(MAIN_NAV, (item: NavDef) => {
         Column({ space: 2 }) {
           Row() {
-            Icon({ name: item.icon, size: 22, tone: this.isActive(item.name) ? 'accent' : 'secondary' })
+            Icon({ name: item.icon, dim: 22, tone: this.isActive(item.name) ? 'accent' : 'secondary' })
           }
           .width(48)
           .height(32)
@@ -309,7 +309,7 @@ export struct AppShell {
         Column({ space: 6 }) {
           ForEach(this.courses.slice(0, 5), (c: Course) => {
             Row() {
-              CourseDot({ color: c.color, size: 12 })
+              CourseDot({ color: c.color, dim: 12 })
             }
             .width(32)
             .height(28)
@@ -318,7 +318,7 @@ export struct AppShell {
             .onClick(() => nav.go(`/c/${c.id}`))
           }, (c: Course) => `rc-${c.id}`)
           Row() {
-            Icon({ name: 'plus', size: 16, tone: 'accent' })
+            Icon({ name: 'plus', dim: 16, tone: 'accent' })
           }
           .width(32)
           .height(28)
@@ -360,7 +360,7 @@ export struct AppShell {
         .lineHeight(lhOf('caption'))
         .fontColor($r('app.color.accent'))
         .layoutWeight(1)
-      Btn({ label: str.actionLogin, variant: 'text', size: 'sm', onTap: () => this.login() })
+      Btn({ label: str.actionLogin, variant: 'text', btnSize: 'sm', onTap: () => this.login() })
     }
     .width('100%')
     .padding({ left: 16, right: 8, top: 2, bottom: 2 })
@@ -447,7 +447,7 @@ export struct AppShell {
           onTap: () => ui.setCollapsed(false),
         })
         Row() {
-          Icon({ name: 'assistant', size: 20, tone: 'secondary' })
+          Icon({ name: 'assistant', dim: 20, tone: 'secondary' })
         }
         .width(40)
         .height(40)
@@ -518,7 +518,7 @@ export struct AppShell {
       Btn({
         label: `问${str.assistantTitle}`,
         variant: 'primary',
-        size: 'md',
+        btnSize: 'md',
         icon: 'chat',
         onTap: () => ui.openAssistant(),
       })
@@ -533,7 +533,7 @@ export struct AppShell {
     Row() {
       ForEach(TABS, (item: NavDef) => {
         Column({ space: 2 }) {
-          Icon({ name: item.icon, size: 22, tone: this.isActive(item.name) ? 'accent' : 'secondary' })
+          Icon({ name: item.icon, dim: 22, tone: this.isActive(item.name) ? 'accent' : 'secondary' })
           Text(item.label)
             .fontSize(fsOf('caption'))
             .fontColor(this.isActive(item.name) ? $r('app.color.accent') : $r('app.color.text_secondary'))
@@ -596,7 +596,7 @@ export struct AppShell {
           Btn({
             label: str.assistantTitle,
             variant: 'primary',
-            size: 'md',
+            btnSize: 'md',
             icon: 'chat',
             onTap: () => ui.openAssistant(),
           })

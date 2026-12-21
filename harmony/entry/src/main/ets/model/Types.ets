@@ -285,6 +285,11 @@ export interface TaskProgress {
   total: number;
 }
 
+export interface CourseReadiness {
+  mastered: number;
+  total: number;
+}
+
 export interface Task {
   id: string;
   course_id: string;
@@ -378,7 +383,7 @@ export interface Course {
   exam_date: string | null;
   days_left: number | null;
   sample: boolean;
-  readiness: TaskProgress;
+  readiness: CourseReadiness;
   organizing: Organizing;
   counts: CourseCounts;
   daily_cap_min: number | null;

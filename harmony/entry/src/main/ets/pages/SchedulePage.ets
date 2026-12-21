@@ -8,8 +8,8 @@ import { addDaysIso, duration, relativeDay, shortDate, todayIso, weekday } from 
 import { intensityText, str } from '../common/Strings';
 import { confirmMock, startTask } from '../features/Start';
 import { MockSheet } from '../features/today/TodayParts';
-import { Btn, courseColorRes, ErrorView, fsOf, gutter, Icon, IconBtn, lhOf, PageHead, SectionHead, SegOption, Segmented, Skeleton, Stepper } from '../ui/Kit';
-import { ListItem } from '../ui/List';
+import { Btn, courseColorRes, ErrorView, fsOf, gutter, Icon, IconBtn, lhOf, PageHead, SectionHead, SegOption, Segmented, Skeleton, NumStepper } from '../ui/Kit';
+import { ItemRow } from '../ui/List';
 import { TaskCard } from '../ui/TaskCard';
 
 @ComponentV2
@@ -116,9 +116,7 @@ export struct SchedulePage {
     void applyChange(() => updateTask(t.id, patch));
   }
 
-  moves(d: ScheduleDay): ScheduleDay[] {
-    const t = this.menuTask;
-    if (t === null) return [];
+  moves(t: Task): ScheduleDay[] {
     const out: ScheduleDay[] = [];
     for (const x of this.days.slice(0, 7)) {
       if (x.date !== t.date) out.push(x);
@@ -205,7 +203,7 @@ export struct SchedulePage {
             Text(str.scheduleDaily)
               .fontSize(fsOf('bodySm'))
               .fontColor($r('app.color.text_secondary'))
-            Stepper({
+            NumStepper({
               value: this.settings.daily_minutes,
               min: 30,
               max: 600,
@@ -234,7 +232,7 @@ export struct SchedulePage {
             Btn({
               label: str.scheduleRebuild,
               variant: 'text',
-              size: 'sm',
+              btnSize: 'sm',
               icon: 'retry',
               onTap: () => this.rebuild(),
             })
@@ -250,14 +248,14 @@ export struct SchedulePage {
       .border({ width: 1, color: $r('app.color.line') })
       .alignItems(HorizontalAlign.Start)
     } else {
-      Skeleton({ height: 64, radius: 20 })
+      Skeleton({ boxHeight: 64, radius: 20 })
     }
   }
 
   @Builder
   examRow(e: ScheduleExam) {
     Row({ space: 6 }) {
-      Icon({ name: 'flag', size: 14, tone: 'onAccent' })
+      Icon({ name: 'flag', dim: 14, tone: 'onAccent' })
       Text(`${e.name}${str.scheduleExam}`)
         .fontSize(fsOf('caption'))
         .lineHeight(lhOf('caption'))
@@ -453,7 +451,7 @@ export struct SchedulePage {
               SectionHead({ title: str.scheduleMoveTo })
               Column() {
                 ForEach(this.moves(this.menuTask as Task), (d: ScheduleDay, i: number) => {
-                  ListItem({
+                  ItemRow({
                     title: `${relativeDay(d.date)} · ${shortDate(d.date)}`,
                     value: `${d.minutes_planned}/${d.minutes_available} 分`,
                     trailing: 'none',
@@ -461,7 +459,7 @@ export struct SchedulePage {
                     onTap: () => this.moveFromMenu(d),
                   })
                 }, (d: ScheduleDay) => `mv-${d.date}`)
-                ListItem({
+                ItemRow({
                   title: str.todaySkip,
                   icon: 'close',
                   iconTone: 'neutral',
@@ -469,7 +467,7 @@ export struct SchedulePage {
                   divider: true,
                   onTap: () => this.skipFromMenu(),
                 })
-                ListItem({
+                ItemRow({
                   title: str.todayGoCourse,
                   icon: 'courses',
                   trailing: 'none',
@@ -509,8 +507,8 @@ export struct SchedulePage {
       })
     } else if (this.loading && !this.loaded) {
       Column({ space: 16 }) {
-        Skeleton({ height: 64, radius: 20 })
-        Skeleton({ height: 320, radius: 16 })
+        Skeleton({ boxHeight: 64, radius: 20 })
+        Skeleton({ boxHeight: 320, radius: 16 })
       }
       .width('100%')
     } else if (this.compact() && !this.week) {

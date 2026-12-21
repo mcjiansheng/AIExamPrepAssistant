@@ -49,19 +49,20 @@ export function continueJob(id: string): Promise<Job> {
 // ---------- 认证与账号 ----------
 
 export function sms(phone: string): Promise<SmsResult> {
-  return req<SmsResult>('POST', '/auth/sms', { phone: phone });
+  const payload: Json = { 'phone': phone };
+  return req<SmsResult>('POST', '/auth/sms', payload);
 }
 
 export function login(phone: string, code: string, device: DeviceInfo): Promise<Tokens> {
-  return req<Tokens>('POST', '/auth/login', { phone: phone, code: code, device: device });
+  return req<Tokens>('POST', '/auth/login', { 'phone': phone, 'code': code, 'device': device });
 }
 
 export function guest(device: DeviceInfo): Promise<Tokens> {
-  return req<Tokens>('POST', '/auth/guest', { device: device });
+  return req<Tokens>('POST', '/auth/guest', { 'device': device });
 }
 
 export function qr(device: DeviceInfo): Promise<QrTicket> {
-  return req<QrTicket>('POST', '/auth/qr', { device: device });
+  return req<QrTicket>('POST', '/auth/qr', { 'device': device });
 }
 
 export function qrStatus(id: string): Promise<QrStatus> {
@@ -69,7 +70,7 @@ export function qrStatus(id: string): Promise<QrStatus> {
 }
 
 export function refresh(refreshToken: string): Promise<Tokens> {
-  return reqRaw<Tokens>('POST', '/auth/refresh', { refresh_token: refreshToken });
+  return reqRaw<Tokens>('POST', '/auth/refresh', { 'refresh_token': refreshToken });
 }
 
 export function logout(): Promise<void> {
@@ -109,7 +110,7 @@ export function restoreAccount(): Promise<User> {
 }
 
 export function resume(body: ResumeInput): Promise<void> {
-  const payload: Json = { kind: body.kind, course_id: body.course_id };
+  const payload: Json = { 'kind': body.kind, 'course_id': body.course_id };
   if (body.kp_id !== undefined) payload['kp_id'] = body.kp_id;
   if (body.session_id !== undefined) payload['session_id'] = body.session_id;
   if (body.position !== undefined) payload['position'] = body.position;
@@ -117,7 +118,7 @@ export function resume(body: ResumeInput): Promise<void> {
 }
 
 export function feedback(kind: string, text: string, context: string | null): Promise<void> {
-  return reqVoid('POST', '/feedback', { kind: kind, text: text, context: context });
+  return reqVoid('POST', '/feedback', { 'kind': kind, 'text': text, 'context': context });
 }
 
 // ---------- 设置 ----------
@@ -135,8 +136,8 @@ export function reminders(): Promise<Reminders> {
 }
 
 export function setReminders(body: Reminders): Promise<Reminders> {
-  const daily: Json = { enabled: body.daily.enabled, time: body.daily.time };
-  const payload: Json = { daily: daily, exam_soon: body.exam_soon, jobs: body.jobs };
+  const daily: Json = { 'enabled': body.daily.enabled, 'time': body.daily.time };
+  const payload: Json = { 'daily': daily, 'exam_soon': body.exam_soon, 'jobs': body.jobs };
   return req<Reminders>('PUT', '/me/reminders', payload);
 }
 
@@ -183,12 +184,12 @@ export function models(): Promise<Models> {
 }
 
 export function setModels(roles: Record<string, RoleBinding | null>): Promise<Models> {
-  const payload: Json = { roles: roles };
+  const payload: Json = { 'roles': roles };
   return req<Models>('PUT', '/me/models', payload);
 }
 
 export function usage(period: string): Promise<Usage> {
-  return req<Usage>('GET', `/me/usage${query({ period: period })}`);
+  return req<Usage>('GET', `/me/usage${query({ 'period': period })}`);
 }
 
 export function limits(): Promise<Limits> {
@@ -210,7 +211,7 @@ export function today(): Promise<Today> {
 }
 
 export function setTodayMinutes(minutes: number): Promise<Change<Today>> {
-  return req<Change<Today>>('PATCH', '/today', { minutes: minutes });
+  return req<Change<Today>>('PATCH', '/today', { 'minutes': minutes });
 }
 
 export function updateTask(id: string, patch: Json): Promise<Change<Task>> {
@@ -218,11 +219,11 @@ export function updateTask(id: string, patch: Json): Promise<Change<Task>> {
 }
 
 export function schedule(from?: string, to?: string): Promise<Schedule> {
-  return req<Schedule>('GET', `/schedule${query({ from: from, to: to })}`);
+  return req<Schedule>('GET', `/schedule${query({ 'from': from, 'to': to })}`);
 }
 
 export function setDayMinutes(date: string, minutes: number): Promise<Change<ScheduleDay>> {
-  return req<Change<ScheduleDay>>('PATCH', `/schedule/days/${date}`, { minutes: minutes });
+  return req<Change<ScheduleDay>>('PATCH', `/schedule/days/${date}`, { 'minutes': minutes });
 }
 
 export function rebuildSchedule(): Promise<Change<Schedule>> {
@@ -260,16 +261,16 @@ export function courseMap(cid: string): Promise<CourseMap> {
 }
 
 export function kp(kid: string, taskId?: string | null): Promise<KpDetail> {
-  return req<KpDetail>('GET', `/kps/${kid}${query({ task_id: taskId })}`);
+  return req<KpDetail>('GET', `/kps/${kid}${query({ 'task_id': taskId })}`);
 }
 
 export function understood(kid: string, taskId?: string | null): Promise<Change<UnderstoodResult>> {
-  const payload: Json = { task_id: taskId !== undefined ? taskId : null };
+  const payload: Json = { 'task_id': taskId !== undefined ? taskId : null };
   return req<Change<UnderstoodResult>>('POST', `/kps/${kid}/understood`, payload);
 }
 
 export function markKp(kid: string, mark: string | null): Promise<Change<KpBrief>> {
-  return req<Change<KpBrief>>('POST', `/kps/${kid}/mark`, { mark: mark });
+  return req<Change<KpBrief>>('POST', `/kps/${kid}/mark`, { 'mark': mark });
 }
 
 // ---------- 资料 ----------
@@ -313,11 +314,11 @@ export function uploadMaterial(cid: string, files: PickedFile[], source: string)
 }
 
 export function setMaterialKind(mid: string, kind: string): Promise<Change<Material>> {
-  return req<Change<Material>>('PATCH', `/materials/${mid}`, { kind: kind });
+  return req<Change<Material>>('PATCH', `/materials/${mid}`, { 'kind': kind });
 }
 
 export function decide(mid: string, choice: string): Promise<Change<Material>> {
-  return req<Change<Material>>('POST', `/materials/${mid}/decision`, { choice: choice });
+  return req<Change<Material>>('POST', `/materials/${mid}/decision`, { 'choice': choice });
 }
 
 export function deleteMaterial(mid: string): Promise<void> {
@@ -343,7 +344,7 @@ export function focus(cid: string): Promise<Focus> {
 }
 
 export function addFragments(cid: string, text: string, source: string = 'text'): Promise<Focus> {
-  return req<Focus>('POST', `/courses/${cid}/focus/fragments`, { text: text, source: source });
+  return req<Focus>('POST', `/courses/${cid}/focus/fragments`, { 'text': text, 'source': source });
 }
 
 export function deleteFragment(fid: string): Promise<Change<Focus>> {
@@ -351,11 +352,11 @@ export function deleteFragment(fid: string): Promise<Change<Focus>> {
 }
 
 export function includeKp(cid: string, kpId: string, include: boolean | null): Promise<Change<Focus>> {
-  return req<Change<Focus>>('POST', `/courses/${cid}/focus/kps`, { kp_id: kpId, include: include });
+  return req<Change<Focus>>('POST', `/courses/${cid}/focus/kps`, { 'kp_id': kpId, 'include': include });
 }
 
 export function resolveConflict(id: string, choice: string): Promise<Change<Focus>> {
-  return req<Change<Focus>>('POST', `/focus/conflicts/${id}`, { choice: choice });
+  return req<Change<Focus>>('POST', `/focus/conflicts/${id}`, { 'choice': choice });
 }
 
 export function examFormat(cid: string): Promise<ExamFormat> {
@@ -363,18 +364,18 @@ export function examFormat(cid: string): Promise<ExamFormat> {
 }
 
 export function setExamFormat(cid: string, body: ExamFormatInput): Promise<Change<ExamFormat>> {
-  const payload: Json = { types: body.types, duration_min: body.duration_min, open_book: body.open_book };
+  const payload: Json = { 'types': body.types, 'duration_min': body.duration_min, 'open_book': body.open_book };
   return req<Change<ExamFormat>>('PUT', `/courses/${cid}/exam-format`, payload);
 }
 
 // ---------- 练习 ----------
 
 export function practice(courseId?: string | null): Promise<PracticeHub> {
-  return req<PracticeHub>('GET', `/practice${query({ course_id: courseId })}`);
+  return req<PracticeHub>('GET', `/practice${query({ 'course_id': courseId })}`);
 }
 
 export function createSession(body: NewSession): Promise<Session> {
-  const payload: Json = { kind: body.kind };
+  const payload: Json = { 'kind': body.kind };
   if (body.course_id !== undefined) payload['course_id'] = body.course_id;
   if (body.kp_id !== undefined) payload['kp_id'] = body.kp_id;
   if (body.question_ids !== undefined) payload['question_ids'] = body.question_ids;
@@ -389,7 +390,7 @@ export function session(sid: string): Promise<Session> {
 }
 
 export function setPosition(sid: string, position: number): Promise<void> {
-  return reqVoid('PATCH', `/sessions/${sid}`, { position: position });
+  return reqVoid('PATCH', `/sessions/${sid}`, { 'position': position });
 }
 
 export function finish(sid: string): Promise<Result> {
@@ -405,23 +406,23 @@ export function deleteSession(sid: string): Promise<void> {
 }
 
 export function attempt(qid: string, response: string | null): Promise<AttemptResult> {
-  return req<AttemptResult>('POST', `/questions/${qid}/attempt`, { response: response });
+  return req<AttemptResult>('POST', `/questions/${qid}/attempt`, { 'response': response });
 }
 
 export function grade(qid: string, marks: Record<string, string>): Promise<AttemptResult> {
-  return req<AttemptResult>('POST', `/questions/${qid}/grade`, { marks: marks });
+  return req<AttemptResult>('POST', `/questions/${qid}/grade`, { 'marks': marks });
 }
 
 export function hint(qid: string, level: number): Promise<HintResult> {
-  return req<HintResult>('POST', `/questions/${qid}/hint`, { level: level });
+  return req<HintResult>('POST', `/questions/${qid}/hint`, { 'level': level });
 }
 
 export function report(qid: string, kind: string, note: string | null): Promise<ReportResult> {
-  return req<ReportResult>('POST', `/questions/${qid}/report`, { kind: kind, note: note });
+  return req<ReportResult>('POST', `/questions/${qid}/report`, { 'kind': kind, 'note': note });
 }
 
 export function mistakes(courseId?: string | null): Promise<Mistake[]> {
-  return req<Mistake[]>('GET', `/mistakes${query({ course_id: courseId })}`);
+  return req<Mistake[]>('GET', `/mistakes${query({ 'course_id': courseId })}`);
 }
 
 export function removeMistake(bankId: string): Promise<Change<null>> {
@@ -469,7 +470,7 @@ export interface ChatSendBody {
 
 export function sendMessage(tid: string, body: ChatSendBody, onEvent: (ev: ChatEvent) => void,
   onError: (err: ApiError) => void, onDone: () => void): StreamHandle {
-  const payload: Json = { text: body.text, context: body.context };
+  const payload: Json = { 'text': body.text, 'context': body.context };
   if (body.command !== undefined) payload['command'] = body.command;
   if (body.attachments !== undefined) payload['attachments'] = body.attachments;
   return streamNdjson(`/threads/${tid}/messages`, payload, onEvent, onError, onDone);
@@ -480,7 +481,7 @@ export function stop(tid: string): Promise<void> {
 }
 
 export function resolveProposal(cardId: string, accept: boolean): Promise<ProposalResult> {
-  return req<ProposalResult>('POST', `/proposals/${cardId}`, { accept: accept });
+  return req<ProposalResult>('POST', `/proposals/${cardId}`, { 'accept': accept });
 }
 
 export function stopTask(jobId: string): Promise<void> {
@@ -510,7 +511,7 @@ export function plugin(id: string): Promise<PluginDetail> {
 }
 
 export function addPlugin(url: string): Promise<Plugin> {
-  return req<Plugin>('POST', '/plugins', { url: url });
+  return req<Plugin>('POST', '/plugins', { 'url': url });
 }
 
 export function installPlugin(id: string): Promise<Plugin> {

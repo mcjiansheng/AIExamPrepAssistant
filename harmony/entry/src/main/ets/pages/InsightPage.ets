@@ -7,7 +7,7 @@ import { kpStateText, str, taskKindText } from '../common/Strings';
 import { ChartPoint, ChartRow, DataTable, HBars, Legend, LegendItem, LineChart, SegmentBar, SegmentPart } from '../ui/Charts';
 import { KnowledgeMap } from '../ui/KnowledgeMap';
 import { Btn, ErrorView, fsOf, gutter, lhOf, PageHead, SectionHead, Skeleton } from '../ui/Kit';
-import { ListItem } from '../ui/List';
+import { ItemRow } from '../ui/List';
 
 @ComponentV2
 export struct InsightPage {
@@ -169,10 +169,10 @@ export struct InsightPage {
       SectionHead({ title: str.insightWeak })
       Column() {
         if (this.weak().length === 0) {
-          ListItem({ title: '没有不稳的知识点', icon: 'checkCircle', iconTone: 'success', trailing: 'none' })
+          ItemRow({ title: '没有不稳的知识点', icon: 'checkCircle', iconTone: 'success', trailing: 'none' })
         } else {
           ForEach(this.weak(), (k: KpBrief, i: number) => {
-            ListItem({
+            ItemRow({
               title: k.title,
               subtitle: k.chapter_title,
               icon: 'mistakes',
@@ -198,7 +198,7 @@ export struct InsightPage {
     Column({ space: 12 }) {
       SectionHead({ title: str.insightTrend })
       Column() {
-        LineChart({ points: this.points(), format: 'percent', height: 180 })
+        LineChart({ points: this.points(), format: 'percent', chartHeight: 180 })
       }
       .width('100%')
       .padding(16)
@@ -222,7 +222,7 @@ export struct InsightPage {
           Btn({
             label: this.table ? '图表' : '表格',
             variant: 'text',
-            size: 'sm',
+            btnSize: 'sm',
             icon: this.table ? 'grid' : 'list',
             onTap: () => {
               this.table = !this.table;
@@ -309,8 +309,8 @@ export struct InsightPage {
       })
     } else if (this.d === null) {
       Column({ space: 16 }) {
-        Skeleton({ height: 64 })
-        Skeleton({ height: 200, radius: 20 })
+        Skeleton({ boxHeight: 64 })
+        Skeleton({ boxHeight: 200, radius: 20 })
       }
       .width('100%')
     } else if (this.compact()) {

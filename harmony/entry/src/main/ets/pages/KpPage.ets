@@ -58,12 +58,12 @@ export struct KpPage {
   @Local busy: boolean = false;
   @Local changed: string[] = [];
   private prevState: string = '';
-  private sub = -1;
+  private subId = -1;
 
   aboutToAppear(): void {
     this.prevState = '';
     this.changed = [];
-    this.sub = data.subscribe(['kp'], () => {
+    this.subId = data.subscribe(['kp'], () => {
       void this.load(false);
     });
     void this.load(true);
@@ -78,7 +78,7 @@ export struct KpPage {
   }
 
   aboutToDisappear(): void {
-    if (this.sub >= 0) data.unsubscribe(this.sub);
+    if (this.subId >= 0) data.unsubscribe(this.subId);
   }
 
   cid(): string {
@@ -416,7 +416,7 @@ export struct KpPage {
       Column({ space: 8 }) {
         ForEach(this.teacherNotes(), (t: KpTeacherNote) => {
           Row({ space: 8 }) {
-            Icon({ name: 'flag', size: 18, tone: 'accent' })
+            Icon({ name: 'flag', dim: 18, tone: 'accent' })
             Column({ space: 2 }) {
               Text(str.kpTeacher)
                 .fontSize(fsOf('caption'))
@@ -570,7 +570,7 @@ export struct KpPage {
     Btn({
       label: this.understoodLabel(),
       variant: 'primary',
-      size: 'lg',
+      btnSize: 'lg',
       icon: 'check',
       fill: fill,
       loading: this.busy,
@@ -591,9 +591,9 @@ export struct KpPage {
       })
     } else if (this.d === null) {
       Column({ space: 16 }) {
-        Skeleton({ height: 28, width: '50%' })
-        Skeleton({ height: 120, radius: 16 })
-        Skeleton({ height: 200, radius: 16 })
+        Skeleton({ boxHeight: 28, boxWidth: '50%' })
+        Skeleton({ boxHeight: 120, radius: 16 })
+        Skeleton({ boxHeight: 200, radius: 16 })
       }
       .width('100%')
     } else if (this.compact()) {

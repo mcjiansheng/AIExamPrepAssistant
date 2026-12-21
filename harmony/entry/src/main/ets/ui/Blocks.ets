@@ -1,7 +1,7 @@
 // 内容块：文字、列表、表格、代码、公式、图片（移植自 client/src/ui/Blocks.tsx，api-v1 Block）。
 import { Block, Ref } from '../model/Types';
 import { nav } from '../store/Stores';
-import { fsOf, lhOf, RichText, Txt } from './Kit';
+import { fsOf, lhOf, RichTxt, Txt } from './Kit';
 import { iconRes } from './Icons';
 
 @ComponentV2
@@ -13,7 +13,7 @@ export struct Blocks {
       ForEach(this.blocks, (b: Block, i: number) => {
         if (b.kind === 'text') {
           Column() {
-            RichText({ text: b.text ?? '', variant: 'body', tone: 'primary' })
+            RichTxt({ text: b.text ?? '', variant: 'body', tone: 'primary' })
           }
           .width('100%')
           .alignItems(HorizontalAlign.Start)
@@ -35,7 +35,7 @@ export struct Blocks {
                     .width(12)
                 }
                 Column() {
-                  RichText({ text: item, variant: 'body', tone: 'primary' })
+                  RichTxt({ text: item, variant: 'body', tone: 'primary' })
                 }
                 .layoutWeight(1)
                 .alignItems(HorizontalAlign.Start)

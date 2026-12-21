@@ -62,7 +62,7 @@ export struct HintPanel {
         }, (h: Hint) => `hint-${h.level}`)
 
         if (this.busy) {
-          Skeleton({ height: 64, radius: 16 })
+          Skeleton({ boxHeight: 64, radius: 16 })
         }
       }
       .width('100%')

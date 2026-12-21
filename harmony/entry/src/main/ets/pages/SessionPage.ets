@@ -10,7 +10,7 @@ import { confirmDialog } from '../ui/Dialogs';
 import { iconRes } from '../ui/Icons';
 import { AreaField, Btn, ErrorView, fsOf, gutter, Icon, IconBtn, lhOf, Notice, Skeleton } from '../ui/Kit';
 import { KpCell } from '../ui/KnowledgeMap';
-import { ListItem } from '../ui/List';
+import { ItemRow } from '../ui/List';
 import { QuestionBody, QuestionMeta, SelfGrade, SolutionView, Verdict } from '../ui/Question';
 import { HintPanel } from '../features/session/HintPanel';
 
@@ -648,7 +648,7 @@ export struct SessionPage {
 
         if (this.remaining() !== null && !this.timerHidden) {
           Row({ space: 4 }) {
-            Icon({ name: 'timer', size: 16, tone: this.timerLow() ? 'danger' : 'secondary' })
+            Icon({ name: 'timer', dim: 16, tone: this.timerLow() ? 'danger' : 'secondary' })
             Text(this.remText())
               .fontSize(fsOf('bodySm'))
               .fontWeight(FontWeight.Medium)
@@ -694,9 +694,9 @@ export struct SessionPage {
   @Builder
   masteryRow(c: MasteryChange) {
     Row({ space: 8 }) {
-      KpCell({ state: c.from, size: 14 })
-      Icon({ name: 'chevronRight', size: 16, tone: 'tertiary' })
-      KpCell({ state: c.to, size: 14 })
+      KpCell({ state: c.from, dim: 14 })
+      Icon({ name: 'chevronRight', dim: 16, tone: 'tertiary' })
+      KpCell({ state: c.to, dim: 14 })
       Text(`${c.title}：${kpStateText(c.from)} → ${kpStateText(c.to)}`)
         .fontSize(fsOf('bodySm'))
         .fontColor($r('app.color.text_primary'))
@@ -717,17 +717,17 @@ export struct SessionPage {
           },
         })
       } else {
-        Skeleton({ height: 240, radius: 20 })
+        Skeleton({ boxHeight: 240, radius: 20 })
       }
     } else if (this.qStatus() === 'pending') {
       Column({ space: 12 }) {
         Text(this.jobStage())
           .fontSize(fsOf('bodySm'))
           .fontColor($r('app.color.text_secondary'))
-        Skeleton({ height: 20, width: '70%' })
-        Skeleton({ height: 16 })
-        Skeleton({ height: 52, radius: 14 })
-        Skeleton({ height: 52, radius: 14 })
+        Skeleton({ boxHeight: 20, boxWidth: '70%' })
+        Skeleton({ boxHeight: 16 })
+        Skeleton({ boxHeight: 52, radius: 14 })
+        Skeleton({ boxHeight: 52, radius: 14 })
       }
       .width('100%')
       .padding(20)
@@ -913,7 +913,7 @@ export struct SessionPage {
         Btn({
           label: str.actionHelp,
           variant: 'neutral',
-          size: 'lg',
+          btnSize: 'lg',
           icon: 'hint',
           disabled: this.helpDisabled(),
           onTap: () => {
@@ -928,7 +928,7 @@ export struct SessionPage {
         Btn({
           label: this.primaryLabel(),
           variant: 'primary',
-          size: 'lg',
+          btnSize: 'lg',
           fill: true,
           loading: this.primaryLoading(),
           disabled: this.primaryDisabled(),
@@ -1011,7 +1011,7 @@ export struct SessionPage {
             .padding({ left: 16, right: 16, top: 16, bottom: 8 })
           Column() {
             ForEach(REPORT_KINDS, (k: string, n: number) => {
-              ListItem({
+              ItemRow({
                 title: reportText(k),
                 divider: n > 0,
                 onTap: () => {

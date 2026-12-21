@@ -8,7 +8,7 @@ import { duration } from '../common/Format';
 import { qtypeText, str } from '../common/Strings';
 import { confirmIngest } from '../features/course/CourseParts';
 import { pickDocuments, pickPhotos } from '../features/materials/Pick';
-import { AreaField, Btn, Chip, Field, fsOf, gutter, Icon, IconBtn, lhOf, Skeleton, Stepper } from '../ui/Kit';
+import { AreaField, Btn, Chip, Field, fsOf, gutter, Icon, IconBtn, lhOf, Skeleton, NumStepper } from '../ui/Kit';
 import { MapSkeleton } from '../ui/KnowledgeMap';
 
 @ComponentV2
@@ -67,9 +67,9 @@ export struct NewCoursePage {
     }
   }
 
-  async create(): Promise<void> {
+  async doCreate(): Promise<void> {
     await this.guard(async () => {
-      const c = await createCourse({ name: this.name.trim(), exam_date: this.date !== '' ? this.date : null });
+      const c = await createCourse({ 'name': this.name.trim(), 'exam_date': this.date !== '' ? this.date : null });
       this.course = c;
       data.invalidate(['courses', 'threads']);
       const user = session.user;
@@ -105,7 +105,7 @@ export struct NewCoursePage {
 
   next(): void {
     if (this.step === 1) {
-      void this.create();
+      void this.doCreate();
       return;
     }
     const c = this.course;
@@ -133,7 +133,7 @@ export struct NewCoursePage {
     }
     if (this.step === 5) {
       void this.guard(async () => {
-        if (this.cap > 0) await updateCourse(c.id, { daily_cap_min: this.cap });
+        if (this.cap > 0) await updateCourse(c.id, { 'daily_cap_min': this.cap });
         data.invalidate(['today', 'schedule']);
         this.goStep(6);
       });
@@ -200,7 +200,7 @@ export struct NewCoursePage {
         this.name = v;
       },
       onSubmit: () => {
-        if (this.name.trim() !== '') void this.create();
+        if (this.name.trim() !== '') void this.doCreate();
       },
     })
     Column({ space: 8 }) {
@@ -243,7 +243,7 @@ export struct NewCoursePage {
     .alignItems(HorizontalAlign.Start)
 
     Column({ space: 12 }) {
-      Icon({ name: 'upload', size: 28, tone: 'accent' })
+      Icon({ name: 'upload', dim: 28, tone: 'accent' })
       Text('选择要整理的资料文件，或从相册选照片')
         .fontSize(fsOf('bodySm'))
         .fontColor($r('app.color.text_secondary'))
@@ -281,7 +281,7 @@ export struct NewCoursePage {
       Column({ space: 8 }) {
         ForEach(this.files, (f: string, i: number) => {
           Row({ space: 8 }) {
-            Icon({ name: 'checkCircle', size: 18, tone: 'success' })
+            Icon({ name: 'checkCircle', dim: 18, tone: 'success' })
             Text(f)
               .fontSize(fsOf('bodySm'))
               .fontColor($r('app.color.text_primary'))
@@ -342,7 +342,7 @@ export struct NewCoursePage {
     .alignItems(HorizontalAlign.Start)
 
     if (!this.typesLoaded) {
-      Skeleton({ height: 240, radius: 20 })
+      Skeleton({ boxHeight: 240, radius: 20 })
     } else {
       Column() {
         ForEach(this.types, (t: ExamType, i: number) => {
@@ -358,7 +358,7 @@ export struct NewCoursePage {
             }
             .layoutWeight(1)
             .alignItems(HorizontalAlign.Start)
-            Stepper({
+            NumStepper({
               value: t.count,
               min: 0,
               max: 30,
@@ -419,7 +419,7 @@ export struct NewCoursePage {
   @Builder
   stepSix() {
     Column({ space: 24 }) {
-      Icon({ name: 'checkCircle', size: 32, tone: 'success' })
+      Icon({ name: 'checkCircle', dim: 32, tone: 'success' })
       Text(str.wizardDone)
         .fontSize(fsOf('h1'))
         .lineHeight(lhOf('h1'))
@@ -501,7 +501,7 @@ export struct NewCoursePage {
         Btn({
           label: this.primaryLabel(),
           variant: 'primary',
-          size: 'lg',
+          btnSize: 'lg',
           fill: true,
           loading: this.busy,
           disabled: this.primaryDisabled(),
@@ -511,7 +511,7 @@ export struct NewCoursePage {
           Btn({
             label: str.actionLater,
             variant: 'text',
-            size: 'md',
+            btnSize: 'md',
             onTap: () => this.goStep(this.step + 1),
           })
         }

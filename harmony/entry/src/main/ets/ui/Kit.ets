@@ -68,7 +68,7 @@ export struct Txt {
   /** 0 表示不限行数 */
   @Param lines: number = 0;
   @Param ellipsis: boolean = false;
-  @Param align: string = 'start';
+  @Param txtAlign: string = 'start';
   @Param strike: boolean = false;
 
   build() {
@@ -77,7 +77,7 @@ export struct Txt {
       .lineHeight(lhOf(this.variant))
       .fontColor(toneColor(this.tone))
       .fontWeight(this.weight)
-      .textAlign(alignOf(this.align))
+      .textAlign(alignOf(this.txtAlign))
       .maxLines(this.lines > 0 ? this.lines : 1000)
       .textOverflow({ overflow: this.ellipsis ? TextOverflow.Ellipsis : TextOverflow.Clip })
       .decoration({ type: this.strike ? TextDecorationType.LineThrough : TextDecorationType.None })
@@ -89,7 +89,7 @@ class RichSeg {
   bold: boolean = false;
 }
 
-/** 把 `**粗体**` 切成若干段（对应 Web 端 RichText） */
+/** 把 `**粗体**` 切成若干段（对应 Web 端 RichTxt） */
 export function richSegments(text: string): RichSeg[] {
   const out: RichSeg[] = [];
   const parts = text.split('**');
@@ -104,7 +104,7 @@ export function richSegments(text: string): RichSeg[] {
 }
 
 @ComponentV2
-export struct RichText {
+export struct RichTxt {
   @Param text: string = '';
   @Param variant: string = 'body';
   @Param tone: string = 'primary';
@@ -127,13 +127,13 @@ export struct RichText {
 @ComponentV2
 export struct Icon {
   @Param name: string = 'info';
-  @Param size: number = 20;
+  @Param dim: number = 20;
   @Param tone: string = 'primary';
 
   build() {
     Image(iconRes(this.name))
-      .width(this.size)
-      .height(this.size)
+      .width(this.dim)
+      .height(this.dim)
       .objectFit(ImageFit.Contain)
       .fillColor(toneColor(this.tone))
       .flexShrink(0)
@@ -148,7 +148,7 @@ export struct Btn {
   /** primary | secondary | neutral | text | danger | dangerSolid */
   @Param variant: string = 'primary';
   /** sm | md | lg */
-  @Param size: string = 'md';
+  @Param btnSize: string = 'md';
   @Param icon: string = '';
   @Param loading: boolean = false;
   @Param disabled: boolean = false;
@@ -172,20 +172,20 @@ export struct Btn {
   }
 
   heightOf(): number {
-    if (this.size === 'sm') return 32;
-    if (this.size === 'lg') return 48;
+    if (this.btnSize === 'sm') return 32;
+    if (this.btnSize === 'lg') return 48;
     return 40;
   }
 
   hPad(): number {
     if (this.variant === 'text') return 8;
-    if (this.size === 'sm') return 12;
-    if (this.size === 'lg') return 24;
+    if (this.btnSize === 'sm') return 12;
+    if (this.btnSize === 'lg') return 24;
     return 20;
   }
 
   iconSize(): number {
-    return this.size === 'sm' ? 16 : (this.size === 'lg' ? 20 : 18);
+    return this.btnSize === 'sm' ? 16 : (this.btnSize === 'lg' ? 20 : 18);
   }
 
   build() {
@@ -204,7 +204,7 @@ export struct Btn {
       }
       if (this.label !== '') {
         Text(this.label)
-          .fontSize(fsOf(this.size === 'sm' ? 'bodySm' : 'body'))
+          .fontSize(fsOf(this.btnSize === 'sm' ? 'bodySm' : 'body'))
           .fontWeight(FontWeight.Medium)
           .fontColor(this.fgColor())
           .maxLines(1)
@@ -230,7 +230,7 @@ export struct Btn {
 export struct IconBtn {
   @Param icon: string = 'more';
   /** sm | md */
-  @Param size: string = 'md';
+  @Param btnSize: string = 'md';
   /** none | sunken | accent | surface */
   @Param bg: string = 'none';
   @Param tone: string = 'primary';
@@ -242,7 +242,7 @@ export struct IconBtn {
   @Event onTap: () => void = () => {};
 
   boxSize(): number {
-    return this.size === 'sm' ? 32 : 40;
+    return this.btnSize === 'sm' ? 32 : 40;
   }
 
   bgColor(): ResourceColor {
@@ -254,7 +254,7 @@ export struct IconBtn {
 
   glyphSize(): number {
     if (this.iconSize > 0) return this.iconSize;
-    return this.size === 'sm' ? 18 : 20;
+    return this.btnSize === 'sm' ? 18 : 20;
   }
 
   build() {
@@ -330,7 +330,7 @@ export struct CheckMark {
   build() {
     Row() {
       if (this.on) {
-        Icon({ name: 'check', size: 20, tone: 'accent' })
+        Icon({ name: 'check', dim: 20, tone: 'accent' })
       }
     }
     .width(20)
@@ -341,31 +341,31 @@ export struct CheckMark {
 @ComponentV2
 export struct Avatar {
   @Param name: string = '';
-  @Param size: number = 36;
+  @Param dim: number = 36;
 
   build() {
     Text(this.name === '' ? '?' : this.name.slice(0, 1))
-      .width(this.size)
-      .height(this.size)
+      .width(this.dim)
+      .height(this.dim)
       .textAlign(TextAlign.Center)
-      .fontSize(Math.round(this.size * 0.42))
+      .fontSize(Math.round(this.dim * 0.42))
       .fontWeight(FontWeight.Medium)
       .fontColor($r('app.color.accent'))
       .backgroundColor($r('app.color.accent_soft'))
-      .borderRadius(this.size / 2)
+      .borderRadius(this.dim / 2)
   }
 }
 
 @ComponentV2
 export struct Dot {
   @Param color: string = '#3A6FF7';
-  @Param size: number = 10;
+  @Param dim: number = 10;
 
   build() {
     Row()
-      .width(this.size)
-      .height(this.size)
-      .borderRadius(this.size / 2)
+      .width(this.dim)
+      .height(this.dim)
+      .borderRadius(this.dim / 2)
       .backgroundColor(this.color)
   }
 }
@@ -373,13 +373,13 @@ export struct Dot {
 @ComponentV2
 export struct CourseDot {
   @Param color: number = 0;
-  @Param size: number = 10;
+  @Param dim: number = 10;
 
   build() {
     Row()
-      .width(this.size)
-      .height(this.size)
-      .borderRadius(this.size / 2)
+      .width(this.dim)
+      .height(this.dim)
+      .borderRadius(this.dim / 2)
       .backgroundColor(courseColor(this.color))
   }
 }
@@ -400,13 +400,13 @@ export function courseColorRes(color: number): ResourceColor {
 
 @ComponentV2
 export struct Spinner {
-  @Param size: number = 18;
+  @Param dim: number = 18;
   @Param tone: string = 'accent';
 
   build() {
     LoadingProgress()
-      .width(this.size)
-      .height(this.size)
+      .width(this.dim)
+      .height(this.dim)
       .color(toneColor(this.tone))
   }
 }
@@ -415,23 +415,23 @@ export struct Spinner {
 export struct ProgressBar {
   /** 0..1 */
   @Param ratio: number = 0;
-  @Param height: number = 4;
+  @Param barHeight: number = 4;
 
   build() {
     Stack({ alignContent: Alignment.Start }) {
       Row()
         .width('100%')
-        .height(this.height)
-        .borderRadius(this.height / 2)
+        .height(this.barHeight)
+        .borderRadius(this.barHeight / 2)
         .backgroundColor($r('app.color.bg_sunken'))
       Row()
         .width(`${Math.max(0, Math.min(1, this.ratio)) * 100}%`)
-        .height(this.height)
-        .borderRadius(this.height / 2)
+        .height(this.barHeight)
+        .borderRadius(this.barHeight / 2)
         .backgroundColor($r('app.color.accent'))
     }
     .width('100%')
-    .height(this.height)
+    .height(this.barHeight)
   }
 }
 
@@ -439,7 +439,7 @@ export struct ProgressBar {
 export struct Ring {
   /** 0..100 */
   @Param value: number = 0;
-  @Param size: number = 64;
+  @Param dim: number = 64;
   @Param stroke: number = 4;
   /** accent | success | mastered */
   @Param tone: string = 'accent';
@@ -452,8 +452,8 @@ export struct Ring {
 
   build() {
     Progress({ value: Math.max(0, Math.min(100, this.value)), total: 100, type: ProgressType.Ring })
-      .width(this.size)
-      .height(this.size)
+      .width(this.dim)
+      .height(this.dim)
       .style({ strokeWidth: this.stroke })
       .color(this.ringColor())
       .backgroundColor($r('app.color.bg_sunken'))
@@ -493,7 +493,7 @@ export struct Chip {
 }
 
 @ComponentV2
-export struct Stepper {
+export struct NumStepper {
   @Param value: number = 0;
   @Param min: number = 0;
   @Param max: number = 1000;
@@ -538,7 +538,7 @@ export struct Stepper {
         .textAlign(TextAlign.Center)
         .constraintSize({ minWidth: 64 })
       Row() {
-        Icon({ name: 'plus', size: 16, tone: 'primary' })
+        Icon({ name: 'plus', dim: 16, tone: 'primary' })
       }
       .width(32)
       .height(32)
@@ -608,14 +608,14 @@ export struct Notice {
 
 @ComponentV2
 export struct Skeleton {
-  @Param height: number = 56;
-  @Param width: string = '100%';
+  @Param boxHeight: number = 56;
+  @Param boxWidth: string = '100%';
   @Param radius: number = 20;
 
   build() {
     Row()
-      .width(this.width)
-      .height(this.height)
+      .width(this.boxWidth)
+      .height(this.boxHeight)
       .borderRadius(this.radius)
       .backgroundColor($r('app.color.bg_sunken'))
   }
@@ -705,7 +705,7 @@ export struct PageHead {
   build() {
     Row({ space: 8 }) {
       if (this.showBack) {
-        IconBtn({ icon: 'back', size: 'md', label: '返回', onTap: () => this.onBack() })
+        IconBtn({ icon: 'back', btnSize: 'md', label: '返回', onTap: () => this.onBack() })
       }
       Column({ space: 2 }) {
         Text(this.title)
@@ -722,9 +722,9 @@ export struct PageHead {
       .alignItems(HorizontalAlign.Start)
       .layoutWeight(1)
       if (this.actionLabel !== '') {
-        Btn({ label: this.actionLabel, variant: 'secondary', size: 'sm', icon: this.actionIcon, onTap: () => this.onAction() })
+        Btn({ label: this.actionLabel, variant: 'secondary', btnSize: 'sm', icon: this.actionIcon, onTap: () => this.onAction() })
       } else if (this.actionIcon !== '') {
-        IconBtn({ icon: this.actionIcon, size: 'md', label: this.actionLabel, onTap: () => this.onAction() })
+        IconBtn({ icon: this.actionIcon, btnSize: 'md', label: this.actionLabel, onTap: () => this.onAction() })
       }
     }
     .width('100%')
@@ -748,7 +748,7 @@ export struct SectionHead {
         .fontColor($r('app.color.text_primary'))
         .layoutWeight(1)
       if (this.action !== '') {
-        Btn({ label: this.action, variant: 'text', size: 'sm', onTap: () => this.onAction() })
+        Btn({ label: this.action, variant: 'text', btnSize: 'sm', onTap: () => this.onAction() })
       }
     }
     .width('100%')

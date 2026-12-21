@@ -81,7 +81,7 @@ export struct LineChart {
   /** percent | value */
   @Param format: string = 'percent';
   @Param maxValue: number = 1;
-  @Param height: number = 180;
+  @Param chartHeight: number = 180;
   @Param color: ResourceColor = $r('app.color.accent');
   @Local w: number = 0;
 
@@ -100,7 +100,7 @@ export struct LineChart {
   }
 
   plotH(): number {
-    return Math.max(1, this.height - this.padT - this.padB);
+    return Math.max(1, this.chartHeight - this.padT - this.padB);
   }
 
   xAt(i: number): number {
@@ -164,17 +164,17 @@ export struct LineChart {
           Text(this.points[0].label)
             .fontSize(11)
             .fontColor($r('app.color.text_tertiary'))
-            .position({ x: this.padL, y: this.height - this.padB + 4 })
+            .position({ x: this.padL, y: this.chartHeight - this.padB + 4 })
         }
         if (this.points.length > 1) {
           Text(this.points[this.points.length - 1].label)
             .fontSize(11)
             .fontColor($r('app.color.text_tertiary'))
-            .position({ x: Math.max(this.padL, this.w - this.padR - 40), y: this.height - this.padB + 4 })
+            .position({ x: Math.max(this.padL, this.w - this.padR - 40), y: this.chartHeight - this.padB + 4 })
         }
       }
       .width('100%')
-      .height(this.height)
+      .height(this.chartHeight)
       .onAreaChange((oldV: Area, newV: Area) => {
         this.w = Number(newV.width);
       })
@@ -190,7 +190,7 @@ export struct Columns {
   @Param data: ChartBar[] = [];
   /** tokens | value */
   @Param format: string = 'tokens';
-  @Param height: number = 160;
+  @Param chartHeight: number = 160;
   @Param color: ResourceColor = $r('app.color.accent');
 
   maxOf(): number {
@@ -220,11 +220,11 @@ export struct Columns {
               Blank()
               Row()
                 .width('60%')
-                .height(Math.max(1, Math.round(d.value / this.maxOf() * (this.height - 22))))
+                .height(Math.max(1, Math.round(d.value / this.maxOf() * (this.chartHeight - 22))))
                 .backgroundColor(this.color)
                 .borderRadius({ topLeft: 4, topRight: 4 })
             }
-            .height(this.height - 22)
+            .height(this.chartHeight - 22)
             .layoutWeight(1)
             .justifyContent(FlexAlign.End)
             .alignItems(HorizontalAlign.Center)

@@ -416,23 +416,23 @@ export const appearance = new AppearanceStore();
 
 /** 操作返回的 area → 需要重新拉取的页面数据前缀（同 Web 端 hooks.ts 的 AREA_PREFIXES） */
 export const AREA_PREFIXES: Record<string, string[]> = {
-  today: ['today'],
-  schedule: ['schedule'],
-  courses: ['courses'],
-  course: ['course', 'courseHome'],
-  map: ['courseHome', 'map', 'kp', 'courses'],
-  kp: ['kp'],
-  materials: ['materials', 'pages', 'page', 'courseHome'],
-  focus: ['focus', 'examFormat', 'kp', 'courseHome'],
-  practice: ['practice'],
-  session: ['session', 'result'],
-  mistakes: ['mistakes', 'practice'],
-  insight: ['insight'],
-  threads: ['threads', 'thread'],
-  settings: ['settings', 'me'],
-  providers: ['providers', 'models'],
-  plugins: ['plugins', 'plugin'],
-  notifications: ['notifications'],
+  'today': ['today'],
+  'schedule': ['schedule'],
+  'courses': ['courses'],
+  'course': ['course', 'courseHome'],
+  'map': ['courseHome', 'map', 'kp', 'courses'],
+  'kp': ['kp'],
+  'materials': ['materials', 'pages', 'page', 'courseHome'],
+  'focus': ['focus', 'examFormat', 'kp', 'courseHome'],
+  'practice': ['practice'],
+  'session': ['session', 'result'],
+  'mistakes': ['mistakes', 'practice'],
+  'insight': ['insight'],
+  'threads': ['threads', 'thread'],
+  'settings': ['settings', 'me'],
+  'providers': ['providers', 'models'],
+  'plugins': ['plugins', 'plugin'],
+  'notifications': ['notifications'],
 };
 
 export interface Subscription {
@@ -781,9 +781,9 @@ export function parseRoute(raw: string): RouteTarget {
   } else if (p0 === 'me') {
     if (parts.length === 2) {
       const names: Record<string, string> = {
-        ai: 'meAi', plugins: 'mePlugins', reminders: 'meReminders', intensity: 'meIntensity',
-        appearance: 'meAppearance', assistant: 'meAssistant', account: 'meAccount', data: 'meData',
-        about: 'meAbout', feedback: 'meFeedback',
+        'ai': 'meAi', 'plugins': 'mePlugins', 'reminders': 'meReminders', 'intensity': 'meIntensity',
+        'appearance': 'meAppearance', 'assistant': 'meAssistant', 'account': 'meAccount', 'data': 'meData',
+        'about': 'meAbout', 'feedback': 'meFeedback',
       };
       const mapped = names[parts[1]];
       if (mapped !== undefined) name = mapped;

@@ -18,7 +18,7 @@ export struct ConnectFlow {
   @Local preset: Preset | null = null;
   @Local customMode: boolean = false;
   @Local more: boolean = false;
-  @Local key: string = '';
+  @Local draftKey: string = '';
   @Local show: boolean = false;
   @Local cName: string = '';
   @Local cBase: string = '';
@@ -77,7 +77,7 @@ export struct ConnectFlow {
   }
 
   canCheck(): boolean {
-    if (this.key.trim().length < 8) return false;
+    if (this.draftKey.trim().length < 8) return false;
     if (this.customMode && this.cBase.trim() === '') return false;
     return true;
   }
@@ -147,7 +147,7 @@ export struct ConnectFlow {
         body['name'] = this.cName !== '' ? this.cName : '自定义服务商';
         body['protocol'] = 'openai';
         body['base_url'] = this.cBase.trim();
-        body['key'] = this.key.trim();
+        body['key'] = this.draftKey.trim();
         if (this.cModel.trim() !== '') body['model'] = this.cModel.trim();
       } else {
         const p = this.preset;
@@ -156,7 +156,7 @@ export struct ConnectFlow {
           return;
         }
         body['preset_id'] = p.id;
-        body['key'] = this.key.trim();
+        body['key'] = this.draftKey.trim();
       }
       const conn = await addProvider(body);
       data.invalidate(['providers']);
@@ -212,8 +212,8 @@ export struct ConnectFlow {
 
       if (!this.loaded) {
         Column({ space: 12 }) {
-          Skeleton({ height: 84, radius: 16 })
-          Skeleton({ height: 84, radius: 16 })
+          Skeleton({ boxHeight: 84, radius: 16 })
+          Skeleton({ boxHeight: 84, radius: 16 })
         }
         .width('100%')
       } else {
@@ -261,13 +261,13 @@ export struct ConnectFlow {
       Flex({ wrap: FlexWrap.Wrap }) {
         if (!this.more && this.list().length > 4) {
           Row() {
-            Btn({ label: str.aiMore, variant: 'text', size: 'sm', icon: 'chevronDown', onTap: () => { this.more = true; } })
+            Btn({ label: str.aiMore, variant: 'text', btnSize: 'sm', icon: 'chevronDown', onTap: () => { this.more = true; } })
           }
           .margin({ right: 8, bottom: 4 })
         }
         if (!this.visionOnly) {
           Row() {
-            Btn({ label: str.aiCustom, variant: 'text', size: 'sm', icon: 'link', onTap: () => this.pickCustom() })
+            Btn({ label: str.aiCustom, variant: 'text', btnSize: 'sm', icon: 'link', onTap: () => this.pickCustom() })
           }
           .margin({ right: 8, bottom: 4 })
         }
@@ -282,7 +282,7 @@ export struct ConnectFlow {
   stepTwo() {
     Column({ space: 16 }) {
       Row({ space: 4 }) {
-        IconBtn({ icon: 'back', size: 'sm', label: str.actionBack, onTap: () => { this.step = 1; this.error = ''; } })
+        IconBtn({ icon: 'back', btnSize: 'sm', label: str.actionBack, onTap: () => { this.step = 1; this.error = ''; } })
         Text(this.name())
           .fontSize(fsOf('h2'))
           .lineHeight(lhOf('h2'))
@@ -319,11 +319,11 @@ export struct ConnectFlow {
 
       Field({
         label: str.aiKeyLabel,
-        value: this.key,
+        value: this.draftKey,
         placeholder: 'sk-…',
         inputType: this.show ? 'text' : 'password',
         error: this.error,
-        onInput: (v: string) => { this.key = v; },
+        onInput: (v: string) => { this.draftKey = v; },
         onSubmit: () => {
           if (this.canCheck()) void this.check();
         },
@@ -333,7 +333,7 @@ export struct ConnectFlow {
         Btn({
           label: this.show ? '隐藏密钥' : '显示密钥',
           variant: 'text',
-          size: 'sm',
+          btnSize: 'sm',
           icon: this.show ? 'eyeOff' : 'eye',
           onTap: () => { this.show = !this.show; },
         })
@@ -347,7 +347,7 @@ export struct ConnectFlow {
             Btn({
               label: str.aiKeyHelp,
               variant: 'text',
-              size: 'sm',
+              btnSize: 'sm',
               icon: this.helpOpen ? 'chevronUp' : 'chevronDown',
               onTap: () => { this.helpOpen = !this.helpOpen; },
             })
@@ -396,7 +396,7 @@ export struct ConnectFlow {
       }
 
       Row({ space: 8 }) {
-        Icon({ name: 'shield', size: 16, tone: 'tertiary' })
+        Icon({ name: 'shield', dim: 16, tone: 'tertiary' })
         Text(str.aiPrivacy)
           .fontSize(fsOf('caption'))
           .lineHeight(lhOf('caption'))
@@ -409,7 +409,7 @@ export struct ConnectFlow {
       Btn({
         label: str.aiStep3,
         variant: 'primary',
-        size: 'lg',
+        btnSize: 'lg',
         fill: true,
         loading: this.busy,
         disabled: !this.canCheck(),
@@ -435,7 +435,7 @@ export struct ConnectFlow {
         Column({ space: 12 }) {
           ForEach(this.revealedSteps(), (st: CheckStep) => {
             Row({ space: 10 }) {
-              Icon({ name: st.ok ? 'checkCircle' : 'wrongCircle', size: 20, tone: st.ok ? 'success' : 'tertiary' })
+              Icon({ name: st.ok ? 'checkCircle' : 'wrongCircle', dim: 20, tone: st.ok ? 'success' : 'tertiary' })
               Column({ space: 2 }) {
                 Text(checkText(st.id))
                   .fontSize(fsOf('body'))
@@ -477,7 +477,7 @@ export struct ConnectFlow {
         Btn({
           label: str.actionDone,
           variant: 'primary',
-          size: 'lg',
+          btnSize: 'lg',
           fill: true,
           onTap: () => this.onDone(),
         })

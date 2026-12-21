@@ -1,14 +1,14 @@
 // 品牌标记：2×2 圆角方块，右下角是「不稳」色（移植自 client/src/features/shell/AppShell.tsx 的 Logo）。
 @ComponentV2
 export struct Logo {
-  @Param size: number = 28;
+  @Param dim: number = 28;
 
   cell(): number {
-    return this.size / 2 - 2;
+    return this.dim / 2 - 2;
   }
 
   radius(): number {
-    return (this.size / 2 - 2) * 0.25;
+    return (this.dim / 2 - 2) * 0.25;
   }
 
   build() {
@@ -38,7 +38,7 @@ export struct Logo {
           .backgroundColor($r('app.color.mastery_shaky'))
       }
     }
-    .width(this.size)
-    .height(this.size)
+    .width(this.dim)
+    .height(this.dim)
   }
 }

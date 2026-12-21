@@ -251,7 +251,7 @@ export struct ResultPage {
   @Builder
   reviewCard() {
     Row({ space: 10 }) {
-      Icon({ name: 'assistant', size: 20, tone: 'accent' })
+      Icon({ name: 'assistant', dim: 20, tone: 'accent' })
       Column({ space: 10 }) {
         Text(this.reviewText())
           .fontSize(fsOf('bodySm'))
@@ -264,7 +264,7 @@ export struct ResultPage {
               Btn({
                 label: a.label,
                 variant: i === 0 ? 'primary' : 'secondary',
-                size: 'sm',
+                btnSize: 'sm',
                 loading: this.busy,
                 onTap: () => this.act(a),
               })
@@ -296,9 +296,9 @@ export struct ResultPage {
         })
         ForEach(this.mastery(), (c: MasteryChange) => {
           Row({ space: 8 }) {
-            KpCell({ state: c.from, size: 14 })
-            Icon({ name: 'chevronRight', size: 14, tone: 'tertiary' })
-            KpCell({ state: c.to, size: 14 })
+            KpCell({ state: c.from, dim: 14 })
+            Icon({ name: 'chevronRight', dim: 14, tone: 'tertiary' })
+            KpCell({ state: c.to, dim: 14 })
             Column({ space: 2 }) {
               Text(c.title)
                 .fontSize(fsOf('bodySm'))
@@ -350,8 +350,8 @@ export struct ResultPage {
       })
     } else if (this.r === null) {
       Column({ space: 16 }) {
-        Skeleton({ height: 120, radius: 20 })
-        Skeleton({ height: 200, radius: 20 })
+        Skeleton({ boxHeight: 120, radius: 20 })
+        Skeleton({ boxHeight: 200, radius: 20 })
       }
       .width('100%')
     } else {

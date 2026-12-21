@@ -87,7 +87,7 @@ export struct CoursesPage {
               Flex({ wrap: FlexWrap.Wrap }) {
                 ForEach(this.skeletons(), (i: number) => {
                   Column() {
-                    Skeleton({ height: 176, radius: 16 })
+                    Skeleton({ boxHeight: 176, radius: 16 })
                   }
                   .width('50%')
                   .padding({ right: 12, bottom: 12 })

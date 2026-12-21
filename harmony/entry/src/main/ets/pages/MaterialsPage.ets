@@ -11,7 +11,7 @@ import { PageBrowser } from '../features/materials/PagePreview';
 import { confirmDialog } from '../ui/Dialogs';
 import { iconRes } from '../ui/Icons';
 import { Btn, EmptyState, ErrorView, fsOf, gutter, Icon, IconBtn, lhOf, PageHead, ProgressBar, SectionHead, Skeleton, Tag } from '../ui/Kit';
-import { ListItem } from '../ui/List';
+import { ItemRow } from '../ui/List';
 
 const MATERIAL_KINDS: string[] = ['slides', 'homework', 'notes', 'review', 'past_paper', 'photo', 'other'];
 
@@ -227,7 +227,7 @@ export struct MaterialsPage {
   materialRow(m: Material) {
     Column({ space: 8 }) {
       Row({ space: 10 }) {
-        Icon({ name: this.kindIcon(m.kind), size: 18, tone: 'neutral' })
+        Icon({ name: this.kindIcon(m.kind), dim: 18, tone: 'neutral' })
         Column({ space: 4 }) {
           Text(m.title)
             .fontSize(fsOf('h3'))
@@ -290,7 +290,7 @@ export struct MaterialsPage {
               Btn({
                 label: str.actionReupload,
                 variant: 'text',
-                size: 'sm',
+                btnSize: 'sm',
                 onTap: () => this.pickFile('file'),
               })
             }
@@ -306,7 +306,7 @@ export struct MaterialsPage {
               Btn({
                 label: str.actionReupload,
                 variant: 'text',
-                size: 'sm',
+                btnSize: 'sm',
                 onTap: () => this.pickFile('file'),
               })
             }
@@ -320,7 +320,7 @@ export struct MaterialsPage {
                 .fontColor($r('app.color.text_secondary'))
                 .layoutWeight(1)
               Row() {
-                IconBtn({ icon: 'edit', size: 'sm', bg: 'none', label: str.actionChange, onTap: () => {} })
+                IconBtn({ icon: 'edit', btnSize: 'sm', bg: 'none', label: str.actionChange, onTap: () => {} })
               }
               .bindMenu(this.decisionMenu(m))
             }
@@ -332,7 +332,7 @@ export struct MaterialsPage {
         .alignItems(HorizontalAlign.Start)
 
         Row() {
-          IconBtn({ icon: 'more', size: 'sm', bg: 'none', label: str.actionMore, onTap: () => {} })
+          IconBtn({ icon: 'more', btnSize: 'sm', bg: 'none', label: str.actionMore, onTap: () => {} })
         }
         .bindMenu(this.rowMenu(m))
       }
@@ -403,9 +403,9 @@ export struct MaterialsPage {
         })
       } else if (this.loading && this.list === null) {
         Column({ space: 8 }) {
-          Skeleton({ height: 72, radius: 16 })
-          Skeleton({ height: 72, radius: 16 })
-          Skeleton({ height: 72, radius: 16 })
+          Skeleton({ boxHeight: 72, radius: 16 })
+          Skeleton({ boxHeight: 72, radius: 16 })
+          Skeleton({ boxHeight: 72, radius: 16 })
         }
         .width('100%')
       } else if (this.active().length === 0) {
@@ -425,7 +425,7 @@ export struct MaterialsPage {
             Btn({
               label: `${str.materialsSuperseded} ${this.oldItems().length}`,
               variant: 'text',
-              size: 'sm',
+              btnSize: 'sm',
               icon: this.showOld ? 'chevronUp' : 'chevronDown',
               onTap: () => {
                 this.showOld = !this.showOld;
@@ -471,7 +471,7 @@ export struct MaterialsPage {
           Scroll() {
             Column() {
               ForEach(MATERIAL_KINDS, (k: string) => {
-                ListItem({
+                ItemRow({
                   title: materialKindText(k),
                   icon: this.kindIcon(k),
                   trailing: this.kindFor !== null && this.kindFor.kind === k ? 'check' : 'none',
@@ -528,7 +528,7 @@ export struct MaterialsPage {
           .alignItems(VerticalAlign.Center)
 
           Column() {
-            QrPattern({ seed: this.phone !== null ? this.phone : '', size: 184 })
+            QrPattern({ seed: this.phone !== null ? this.phone : '', dim: 184 })
           }
           .padding(16)
           .borderRadius(20)

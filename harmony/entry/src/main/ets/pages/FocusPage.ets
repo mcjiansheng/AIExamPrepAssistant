@@ -4,7 +4,7 @@ import { Conflict, Course, ExamFormat, ExamFormatInput, ExamType, Focus, Fragmen
 import { applyChange, breakpoint, ContextChip, data, errorText, isCompactBp, nav, PageContext, ui } from '../store/Stores';
 import { basisText, levelText, qtypeText, str } from '../common/Strings';
 import { iconRes } from '../ui/Icons';
-import { AreaField, Btn, Chip, ErrorView, fsOf, gutter, Icon, IconBtn, lhOf, Notice, PageHead, SegOption, Segmented, Skeleton, Stepper, Tag } from '../ui/Kit';
+import { AreaField, Btn, Chip, ErrorView, fsOf, gutter, Icon, IconBtn, lhOf, Notice, PageHead, SegOption, Segmented, Skeleton, NumStepper, Tag } from '../ui/Kit';
 
 @ComponentV2
 export struct FocusPage {
@@ -271,7 +271,7 @@ export struct FocusPage {
   @Builder
   titleRow() {
     Row({ space: 8 }) {
-      Icon({ name: 'flag', size: 18, tone: 'accent' })
+      Icon({ name: 'flag', dim: 18, tone: 'accent' })
       Text(str.focusSaid)
         .fontSize(fsOf('h3'))
         .fontWeight(FontWeight.Medium)
@@ -285,7 +285,7 @@ export struct FocusPage {
   kpChips(k: FragmentKp, maybe: boolean) {
     Row({ space: 4 }) {
       if (maybe && k.included) {
-        Icon({ name: 'check', size: 14, tone: 'accent' })
+        Icon({ name: 'check', dim: 14, tone: 'accent' })
       }
       Text(k.title)
         .fontSize(fsOf('caption'))
@@ -295,7 +295,7 @@ export struct FocusPage {
       if (!maybe) {
         IconBtn({
           icon: k.included ? 'close' : 'undo',
-          size: 'sm',
+          btnSize: 'sm',
           bg: 'none',
           iconSize: 14,
           label: k.included ? `移除：${k.title}` : `恢复：${k.title}`,
@@ -402,7 +402,7 @@ export struct FocusPage {
       .alignItems(HorizontalAlign.Start)
 
       Row() {
-        IconBtn({ icon: 'more', size: 'sm', bg: 'none', label: str.actionMore, onTap: () => {} })
+        IconBtn({ icon: 'more', btnSize: 'sm', bg: 'none', label: str.actionMore, onTap: () => {} })
       }
       .bindMenu(this.fragmentMenu(f))
     }
@@ -452,7 +452,7 @@ export struct FocusPage {
         ForEach(this.conflictList(), (c: Conflict) => {
           Column({ space: 8 }) {
             Row({ space: 8 }) {
-              Icon({ name: 'warning', size: 18, tone: 'warning' })
+              Icon({ name: 'warning', dim: 18, tone: 'warning' })
               Text(c.text)
                 .fontSize(fsOf('bodySm'))
                 .fontColor($r('app.color.text_primary'))
@@ -480,10 +480,10 @@ export struct FocusPage {
       }
 
       if (this.loading && this.focus === null) {
-        Skeleton({ height: 160, radius: 20 })
+        Skeleton({ boxHeight: 160, radius: 20 })
       } else if (this.fragments().length === 0) {
         Column({ space: 10 }) {
-          Icon({ name: 'flag', size: 24, tone: 'neutral' })
+          Icon({ name: 'flag', dim: 24, tone: 'neutral' })
           Text(str.focusEmptySaid)
             .fontSize(fsOf('bodySm'))
             .fontColor($r('app.color.text_secondary'))
@@ -550,7 +550,7 @@ export struct FocusPage {
       .alignItems(VerticalAlign.Center)
 
       if (this.draft === null) {
-        Skeleton({ height: 240, radius: 20 })
+        Skeleton({ boxHeight: 240, radius: 20 })
       } else {
         Column() {
           ForEach(this.draftTypes(), (t: ExamType, i: number) => {
@@ -560,7 +560,7 @@ export struct FocusPage {
                 .fontWeight(FontWeight.Medium)
                 .fontColor($r('app.color.text_primary'))
                 .layoutWeight(1)
-              Stepper({
+              NumStepper({
                 value: t.count,
                 min: 0,
                 max: 30,
@@ -570,7 +570,7 @@ export struct FocusPage {
               Text('道')
                 .fontSize(fsOf('caption'))
                 .fontColor($r('app.color.text_secondary'))
-              Stepper({
+              NumStepper({
                 value: t.score,
                 min: 1,
                 max: 30,
@@ -593,7 +593,7 @@ export struct FocusPage {
               .fontWeight(FontWeight.Medium)
               .fontColor($r('app.color.text_primary'))
               .layoutWeight(1)
-            Stepper({
+            NumStepper({
               value: this.draftDuration(),
               min: 30,
               max: 240,

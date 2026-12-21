@@ -235,7 +235,7 @@ export struct ChatCard {
   @Builder
   cardHead(icon: string, tone: string) {
     Row({ space: 8 }) {
-      Icon({ name: icon, size: 18, tone: tone })
+      Icon({ name: icon, dim: 18, tone: tone })
       Text(this.title())
         .fontSize(fsOf('bodySm'))
         .lineHeight(lhOf('bodySm'))
@@ -296,7 +296,7 @@ export struct ChatCard {
           Btn({
             label: str.actionUndo,
             variant: 'neutral',
-            size: 'sm',
+            btnSize: 'sm',
             icon: 'undo',
             loading: this.busy,
             onTap: () => {
@@ -315,7 +315,7 @@ export struct ChatCard {
             .fontColor($r('app.color.text_tertiary'))
         }
         if (this.href() !== '') {
-          Btn({ label: str.actionView, variant: 'text', size: 'sm', onTap: () => this.go(this.href()) })
+          Btn({ label: str.actionView, variant: 'text', btnSize: 'sm', onTap: () => this.go(this.href()) })
         }
       }
       .width('100%')
@@ -344,7 +344,7 @@ export struct ChatCard {
           Btn({
             label: str.actionConfirm,
             variant: 'primary',
-            size: 'sm',
+            btnSize: 'sm',
             loading: this.busy,
             onTap: () => {
               void this.resolve(true);
@@ -353,7 +353,7 @@ export struct ChatCard {
           Btn({
             label: str.actionCancel,
             variant: 'neutral',
-            size: 'sm',
+            btnSize: 'sm',
             onTap: () => {
               void this.resolve(false);
             },
@@ -385,7 +385,7 @@ export struct ChatCard {
         Btn({
           label: str.actionStart,
           variant: 'primary',
-          size: 'sm',
+          btnSize: 'sm',
           icon: 'play',
           loading: this.busy,
           onTap: () => {
@@ -424,13 +424,13 @@ export struct ChatCard {
           Btn({
             label: str.kpSimplify,
             variant: 'neutral',
-            size: 'sm',
+            btnSize: 'sm',
             onTap: () => this.h.ask(str.kpSimplify, 'simplify', this.kpId()),
           })
           Btn({
             label: str.kpQuizMe,
             variant: 'neutral',
-            size: 'sm',
+            btnSize: 'sm',
             onTap: () => this.h.ask(str.kpQuizMe, 'quiz', this.kpId()),
           })
         }
@@ -473,7 +473,7 @@ export struct ChatCard {
         Btn({
           label: '打开课程',
           variant: 'text',
-          size: 'sm',
+          btnSize: 'sm',
           onTap: () => this.go(`/c/${this.courseId()}`),
         })
       }
@@ -514,7 +514,7 @@ export struct ChatCard {
         Btn({
           label: '打开日程',
           variant: 'text',
-          size: 'sm',
+          btnSize: 'sm',
           onTap: () => this.go('/schedule'),
         })
       }
@@ -534,7 +534,7 @@ export struct ChatCard {
       this.cardHead('list', 'accent')
       ForEach(this.steps(), (st: CardStep, i: number) => {
         Row({ space: 8 }) {
-          Icon({ name: this.stepIcon(st), size: 16, tone: this.stepTone(st) })
+          Icon({ name: this.stepIcon(st), dim: 16, tone: this.stepTone(st) })
           Text(st.label)
             .fontSize(fsOf('caption'))
             .fontColor($r('app.color.text_primary'))
@@ -548,7 +548,7 @@ export struct ChatCard {
           Btn({
             label: str.actionStop,
             variant: 'neutral',
-            size: 'sm',
+            btnSize: 'sm',
             icon: 'stop',
             onTap: () => {
               void this.stopTaskNow();
@@ -570,7 +570,7 @@ export struct ChatCard {
   materialCard() {
     Column({ space: 12 }) {
       Row({ space: 8 }) {
-        Icon({ name: 'file', size: 18, tone: 'accent' })
+        Icon({ name: 'file', dim: 18, tone: 'accent' })
         Text(this.materialTitle())
           .fontSize(fsOf('bodySm'))
           .fontWeight(FontWeight.Medium)
@@ -598,7 +598,7 @@ export struct ChatCard {
         Btn({
           label: str.actionView,
           variant: 'text',
-          size: 'sm',
+          btnSize: 'sm',
           onTap: () => this.go(`/c/${this.materialCourseId()}/materials`),
         })
       }
@@ -632,7 +632,7 @@ export struct ChatCard {
         Btn({
           label: str.meUsage,
           variant: 'text',
-          size: 'sm',
+          btnSize: 'sm',
           onTap: () => this.go('/me/ai/usage'),
         })
       }
@@ -650,7 +650,7 @@ export struct ChatCard {
   connectCard() {
     Column({ space: 12 }) {
       Row({ space: 8 }) {
-        Icon({ name: 'key', size: 18, tone: 'accent' })
+        Icon({ name: 'key', dim: 18, tone: 'accent' })
         Text(str.assistantConnectFirst)
           .fontSize(fsOf('bodySm'))
           .fontWeight(FontWeight.Medium)
@@ -670,7 +670,7 @@ export struct ChatCard {
         Btn({
           label: str.actionConnect,
           variant: 'primary',
-          size: 'sm',
+          btnSize: 'sm',
           onTap: () => this.connect(),
         })
       }
@@ -838,7 +838,7 @@ struct QuestionCardBody {
           Btn({
             label: str.actionSubmit,
             variant: 'primary',
-            size: 'sm',
+            btnSize: 'sm',
             loading: this.busy,
             disabled: q.type === 'single' && this.draft === '',
             onTap: () => {
@@ -860,7 +860,7 @@ struct QuestionCardBody {
               Btn({
                 label: str.actionConfirm,
                 variant: 'primary',
-                size: 'sm',
+                btnSize: 'sm',
                 loading: this.busy,
                 onTap: () => {
                   void this.doGrade();
@@ -997,7 +997,7 @@ struct TemplateView {
         .objectFit(ImageFit.Contain)
         .accessibilityText(this.strProp('alt'))
     } else if (this.type() === 'button') {
-      Btn({ label: this.strProp('label'), variant: 'neutral', size: 'sm' })
+      Btn({ label: this.strProp('label'), variant: 'neutral', btnSize: 'sm' })
     } else if (this.type() === 'columns') {
       Row({ space: 12 }) {
         ForEach(this.children(), (c: TemplateNode, i: number) => {

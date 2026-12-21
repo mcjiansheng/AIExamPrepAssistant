@@ -1,12 +1,12 @@
 // 插件中心：已安装（开关、按课程启用、权限、用量）、内置可用、从链接安装（03 第 8.9 节）。
-import { addPlugin, installPlugin, plugin as apiPlugin, plugins as apiPlugins, updatePlugin } from '../../api/Api';
+import { addPlugin, courses as apiCourses, installPlugin, plugin as apiPlugin, plugins as apiPlugins, updatePlugin } from '../../api/Api';
 import { Json } from '../../api/Http';
 import { Course, Plugin, PluginCommand, PluginDetail, PluginQType } from '../../model/Types';
 import { breakpoint, data, errorText, isCompactBp, nav, runAction, ui } from '../../store/Stores';
 import { tokens } from '../../common/Format';
 import { str } from '../../common/Strings';
 import { Btn, Chip, EmptyState, ErrorView, Field, fsOf, gutter, IconBtn, lhOf, PageHead, SectionHead, SegOption, Segmented, Skeleton, Tag } from '../../ui/Kit';
-import { ListItem } from '../../ui/List';
+import { ItemRow } from '../../ui/List';
 
 const PERMISSION: Record<string, string> = {
   'course.knowledge': '读取课程的知识结构',
@@ -217,7 +217,7 @@ export struct PluginsPage {
       }
       Row({ space: 4 }) {
         Row() {
-          ListItem({
+          ItemRow({
             icon: 'plugin',
             title: p.name,
             subtitle: p.description,
@@ -253,7 +253,7 @@ export struct PluginsPage {
       }
       Row({ space: 4 }) {
         Row() {
-          ListItem({
+          ItemRow({
             icon: 'plugin',
             iconTone: 'neutral',
             title: p.name,
@@ -268,7 +268,7 @@ export struct PluginsPage {
           Btn({
             label: '安装',
             variant: 'secondary',
-            size: 'sm',
+            btnSize: 'sm',
             onTap: () => {
               this.installing = p;
             },
@@ -293,7 +293,7 @@ export struct PluginsPage {
       })
     } else if (this.loading && this.list === null) {
       Column() {
-        Skeleton({ height: 200, radius: 20 })
+        Skeleton({ boxHeight: 200, radius: 20 })
       }
       .width('100%')
     } else {
@@ -302,7 +302,7 @@ export struct PluginsPage {
           SectionHead({ title: '已安装' })
           Column() {
             if (this.installed().length === 0) {
-              ListItem({ title: '还没有安装插件', trailing: 'none', clickable: false })
+              ItemRow({ title: '还没有安装插件', trailing: 'none', clickable: false })
             } else {
               ForEach(this.installed(), (p: Plugin, i: number) => {
                 this.installedRow(p, i === 0)
@@ -354,7 +354,7 @@ export struct PluginsPage {
             Btn({
               label: str.actionAdd,
               variant: 'secondary',
-              size: 'lg',
+              btnSize: 'lg',
               disabled: this.url.trim() === '',
               onTap: () => {
                 void this.addUrl();
@@ -433,17 +433,17 @@ export struct PluginDetailPage {
   @Local loading: boolean = true;
   @Local error: string = '';
   @Local installing: Plugin | null = null;
-  private sub = -1;
+  private subId = -1;
 
   aboutToAppear(): void {
-    this.sub = data.subscribe(['plugins', 'courses'], () => {
+    this.subId = data.subscribe(['plugins', 'courses'], () => {
       void this.load(false);
     });
     void this.load(true);
   }
 
   aboutToDisappear(): void {
-    if (this.sub >= 0) data.unsubscribe(this.sub);
+    if (this.subId >= 0) data.unsubscribe(this.subId);
   }
 
   pid(): string {
@@ -482,7 +482,7 @@ export struct PluginDetailPage {
     return this.p !== null && this.p.installed;
   }
 
-  enabled(): boolean {
+  isEnabled(): boolean {
     return this.p !== null && this.p.enabled;
   }
 
@@ -581,7 +581,7 @@ export struct PluginDetailPage {
     if (this.p !== null) {
       Row() {
         if (this.isInstalled()) {
-          Toggle({ type: ToggleType.Switch, isOn: this.enabled() })
+          Toggle({ type: ToggleType.Switch, isOn: this.isEnabled() })
             .selectedColor($r('app.color.accent'))
             .onChange((on: boolean) => {
               this.toggleEnabled(on);
@@ -590,7 +590,7 @@ export struct PluginDetailPage {
           Btn({
             label: '安装',
             variant: 'primary',
-            size: 'sm',
+            btnSize: 'sm',
             onTap: () => {
               this.installing = this.p as Plugin;
             },
@@ -672,7 +672,7 @@ export struct PluginDetailPage {
         SectionHead({ title: '命令' })
         Column() {
           ForEach(this.commands(), (c: PluginCommand, i: number) => {
-            ListItem({
+            ItemRow({
               title: c.name,
               subtitle: c.description,
               trailing: 'none',
@@ -725,7 +725,7 @@ export struct PluginDetailPage {
       SectionHead({ title: '权限' })
       Column() {
         ForEach(this.permLines(), (l: string, i: number) => {
-          ListItem({
+          ItemRow({
             title: l,
             icon: 'shield',
             iconTone: 'neutral',
@@ -750,7 +750,7 @@ export struct PluginDetailPage {
     Column({ space: 12 }) {
       SectionHead({ title: '用量' })
       Column() {
-        ListItem({
+        ItemRow({
           title: '本月',
           subtitle: this.costText(),
           value: this.usageValue(),
@@ -779,7 +779,7 @@ export struct PluginDetailPage {
       })
     } else if (this.p === null) {
       Column() {
-        Skeleton({ height: 200, radius: 20 })
+        Skeleton({ boxHeight: 200, radius: 20 })
       }
       .width('100%')
     } else {

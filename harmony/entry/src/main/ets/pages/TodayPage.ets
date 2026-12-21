@@ -307,10 +307,10 @@ export struct TodayPage {
           ErrorView({ message: this.error, onRetry: () => { void this.load(true); } })
         } else {
           Column({ space: 12 }) {
-            Skeleton({ height: 44, radius: 12 })
-            Skeleton({ height: 68, radius: 16 })
-            Skeleton({ height: 68, radius: 16 })
-            Skeleton({ height: 68, radius: 16 })
+            Skeleton({ boxHeight: 44, radius: 12 })
+            Skeleton({ boxHeight: 68, radius: 16 })
+            Skeleton({ boxHeight: 68, radius: 16 })
+            Skeleton({ boxHeight: 68, radius: 16 })
           }
           .width('100%')
         }
@@ -347,7 +347,7 @@ export struct TodayPage {
           if (this.doneTasks().length > 0) {
             Column({ space: 8 }) {
               Row({ space: 6 }) {
-                Icon({ name: this.showDone ? 'chevronUp' : 'chevronDown', size: 18, tone: 'secondary' })
+                Icon({ name: this.showDone ? 'chevronUp' : 'chevronDown', dim: 18, tone: 'secondary' })
                 Text(`${str.todayDone} ${this.doneTasks().length}`)
                   .fontSize(fsOf('bodySm'))
                   .lineHeight(lhOf('bodySm'))

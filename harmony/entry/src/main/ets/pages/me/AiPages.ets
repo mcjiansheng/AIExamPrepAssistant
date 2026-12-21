@@ -9,8 +9,8 @@ import { ConnectFlow } from '../../features/ai/ConnectFlow';
 import { ChartBar, ChartRow, Columns, HBars } from '../../ui/Charts';
 import { confirmDialog } from '../../ui/Dialogs';
 import { iconRes } from '../../ui/Icons';
-import { Btn, ErrorView, Field, fsOf, gutter, IconBtn, lhOf, PageHead, SectionHead, SegOption, Segmented, Skeleton, Stepper, Tag } from '../../ui/Kit';
-import { ListItem } from '../../ui/List';
+import { Btn, ErrorView, Field, fsOf, gutter, IconBtn, lhOf, PageHead, SectionHead, SegOption, Segmented, Skeleton, NumStepper, Tag } from '../../ui/Kit';
+import { ItemRow } from '../../ui/List';
 
 const ROLES: string[] = ['chat', 'organize', 'generate', 'vision'];
 
@@ -48,7 +48,7 @@ export struct AiModelsPage {
   @Local error: string = '';
   @Local adding: string = '';
   @Local rekey: Connection | null = null;
-  @Local key: string = '';
+  @Local keyInput: string = '';
   @Local advanced: boolean = false;
   @Local busy: boolean = false;
   private sub = -1;
@@ -169,7 +169,7 @@ export struct AiModelsPage {
         value: '更换密钥',
         icon: iconRes('key'),
         action: () => {
-          this.key = '';
+          this.keyInput = '';
           this.rekey = p;
         },
       },
@@ -214,7 +214,7 @@ export struct AiModelsPage {
   saveRekey(): void {
     const c = this.rekey;
     if (c === null) return;
-    const k = this.key.trim();
+    const k = this.keyInput.trim();
     this.rekey = null;
     const patch: Json = { 'key': k };
     updateProvider(c.id, patch).then(() => {
@@ -350,7 +350,7 @@ export struct AiModelsPage {
       }
       Row({ space: 4 }) {
         Row() {
-          ListItem({
+          ItemRow({
             icon: 'key',
             title: p.name,
             subtitle: this.providerSub(p),
@@ -364,7 +364,7 @@ export struct AiModelsPage {
         Row({ space: 6 }) {
           Tag({ text: statusLabel(p.status), tone: this.providerTone(p) })
           Row() {
-            IconBtn({ icon: 'more', size: 'sm', bg: 'none', label: str.actionMore, onTap: () => {} })
+            IconBtn({ icon: 'more', btnSize: 'sm', bg: 'none', label: str.actionMore, onTap: () => {} })
           }
           .bindMenu(this.providerMenu(p))
         }
@@ -389,11 +389,11 @@ export struct AiModelsPage {
       Column() {
         if (this.loading && this.providers.length === 0) {
           Column() {
-            Skeleton({ height: 56 })
+            Skeleton({ boxHeight: 56 })
           }
           .padding(12)
         } else if (this.providers.length === 0) {
-          ListItem({
+          ItemRow({
             icon: 'key',
             title: '还没有连接 AI 模型',
             subtitle: '连接后才能整理资料、出题和使用助手',
@@ -429,7 +429,7 @@ export struct AiModelsPage {
       }
       Row({ space: 4 }) {
         Row() {
-          ListItem({
+          ItemRow({
             title: roleText(r),
             value: this.roleValue(r),
             trailing: 'none',
@@ -440,7 +440,7 @@ export struct AiModelsPage {
 
         if (this.choices(r === 'vision').length > 0) {
           Row() {
-            IconBtn({ icon: 'chevronDown', size: 'sm', bg: 'none', label: roleText(r), onTap: () => {} })
+            IconBtn({ icon: 'chevronDown', btnSize: 'sm', bg: 'none', label: roleText(r), onTap: () => {} })
           }
           .padding({ right: 8 })
           .bindMenu(this.choiceMenu([r], r === 'vision'))
@@ -459,7 +459,7 @@ export struct AiModelsPage {
       Column() {
         Row({ space: 4 }) {
           Row() {
-            ListItem({
+            ItemRow({
               icon: 'bot',
               title: str.aiDefaultModel,
               value: this.roleValue('chat'),
@@ -471,7 +471,7 @@ export struct AiModelsPage {
 
           if (this.choices(false).length > 1) {
             Row() {
-              IconBtn({ icon: 'chevronDown', size: 'sm', bg: 'none', label: str.aiDefaultModel, onTap: () => {} })
+              IconBtn({ icon: 'chevronDown', btnSize: 'sm', bg: 'none', label: str.aiDefaultModel, onTap: () => {} })
             }
             .padding({ right: 8 })
             .bindMenu(this.choiceMenu(['chat', 'organize', 'generate'], false))
@@ -487,7 +487,7 @@ export struct AiModelsPage {
 
         Row({ space: 8 }) {
           Row() {
-            ListItem({
+            ItemRow({
               icon: 'image',
               title: str.aiVision,
               subtitle: this.visionSub(),
@@ -503,7 +503,7 @@ export struct AiModelsPage {
               Btn({
                 label: str.aiAddVision,
                 variant: 'secondary',
-                size: 'sm',
+                btnSize: 'sm',
                 onTap: () => {
                   this.adding = 'vision';
                 },
@@ -520,7 +520,7 @@ export struct AiModelsPage {
           .height(1)
           .backgroundColor($r('app.color.line'))
 
-        ListItem({
+        ItemRow({
           icon: 'scan',
           title: str.aiOcr,
           value: str.aiBuiltin,
@@ -531,7 +531,7 @@ export struct AiModelsPage {
           .width('100%')
           .height(1)
           .backgroundColor($r('app.color.line'))
-        ListItem({
+        ItemRow({
           icon: 'mic',
           title: str.aiSpeech,
           value: str.aiSpeechOff,
@@ -542,7 +542,7 @@ export struct AiModelsPage {
           .width('100%')
           .height(1)
           .backgroundColor($r('app.color.line'))
-        ListItem({
+        ItemRow({
           icon: 'settings',
           title: str.aiAdvanced,
           trailing: this.advanced ? 'check' : 'chevron',
@@ -571,7 +571,7 @@ export struct AiModelsPage {
     Column({ space: 12 }) {
       SectionHead({ title: str.aiUsage })
       Column() {
-        ListItem({
+        ItemRow({
           icon: 'gauge',
           title: '最近 7 天',
           value: this.weekValue(),
@@ -600,7 +600,7 @@ export struct AiModelsPage {
               .fontSize(fsOf('bodySm'))
               .fontColor($r('app.color.text_primary'))
               .layoutWeight(1)
-            Stepper({
+            NumStepper({
               value: this.confirmTokens(),
               min: 5000,
               max: 200000,
@@ -618,7 +618,7 @@ export struct AiModelsPage {
             .height(1)
             .backgroundColor($r('app.color.line'))
 
-          ListItem({
+          ItemRow({
             title: str.aiDaily,
             subtitle: this.dailySub(),
             trailing: 'switch',
@@ -627,7 +627,7 @@ export struct AiModelsPage {
           })
           if (this.dailyOn()) {
             Row() {
-              Stepper({
+              NumStepper({
                 value: this.dailyLimit(),
                 min: 10000,
                 max: 2000000,
@@ -730,18 +730,18 @@ export struct AiModelsPage {
             .width('100%')
           Field({
             label: str.aiKeyLabel,
-            value: this.key,
+            value: this.keyInput,
             placeholder: 'sk-…',
             inputType: 'password',
             onInput: (v: string) => {
-              this.key = v;
+              this.keyInput = v;
             },
           })
           Btn({
             label: str.aiStep3,
             variant: 'primary',
             fill: true,
-            disabled: this.key.trim().length < 8,
+            disabled: this.keyInput.trim().length < 8,
             onTap: () => this.saveRekey(),
           })
         }
@@ -916,7 +916,7 @@ export struct UsagePage {
       })
     } else if (this.loading && this.u === null) {
       Column() {
-        Skeleton({ height: 240, radius: 20 })
+        Skeleton({ boxHeight: 240, radius: 20 })
       }
       .width('100%')
     } else if (this.u !== null) {
@@ -994,7 +994,7 @@ export struct UsagePage {
             SectionHead({ title: '按插件' })
             Column() {
               ForEach(this.pluginItems(), (p: TallyPlugin, i: number) => {
-                ListItem({
+                ItemRow({
                   icon: 'plugin',
                   title: p.name,
                   value: `${tokens(p.tokens_in + p.tokens_out)} · 约 ${money(p.cost)}`,
@@ -1018,7 +1018,7 @@ export struct UsagePage {
           SectionHead({ title: '用量较大的操作' })
           Column() {
             ForEach(this.u.recent, (r: RecentUsage, i: number) => {
-              ListItem({
+              ItemRow({
                 title: r.label,
                 subtitle: r.course_name !== null ? r.course_name : '',
                 value: `${tokens(r.tokens)} · 约 ${money(r.cost)}`,
