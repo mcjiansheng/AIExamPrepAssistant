@@ -364,8 +364,9 @@ export struct AiModelsPage {
         Row({ space: 6 }) {
           Tag({ text: statusLabel(p.status), tone: this.providerTone(p) })
           Row() {
-            IconBtn({ icon: 'more', btnSize: 'sm', bg: 'none', label: str.actionMore, onTap: () => {} })
+            IconBtn({ icon: 'more', btnSize: 'sm', bg: 'none', label: str.actionMore })
           }
+          .hitTestBehavior(HitTestMode.Block)
           .bindMenu(this.providerMenu(p))
         }
         .padding({ right: 10 })
@@ -440,9 +441,10 @@ export struct AiModelsPage {
 
         if (this.choices(r === 'vision').length > 0) {
           Row() {
-            IconBtn({ icon: 'chevronDown', btnSize: 'sm', bg: 'none', label: roleText(r), onTap: () => {} })
+            IconBtn({ icon: 'chevronDown', btnSize: 'sm', bg: 'none', label: roleText(r) })
           }
           .padding({ right: 8 })
+          .hitTestBehavior(HitTestMode.Block)
           .bindMenu(this.choiceMenu([r], r === 'vision'))
         }
       }
@@ -471,9 +473,10 @@ export struct AiModelsPage {
 
           if (this.choices(false).length > 1) {
             Row() {
-              IconBtn({ icon: 'chevronDown', btnSize: 'sm', bg: 'none', label: str.aiDefaultModel, onTap: () => {} })
+              IconBtn({ icon: 'chevronDown', btnSize: 'sm', bg: 'none', label: str.aiDefaultModel })
             }
             .padding({ right: 8 })
+            .hitTestBehavior(HitTestMode.Block)
             .bindMenu(this.choiceMenu(['chat', 'organize', 'generate'], false))
           }
         }

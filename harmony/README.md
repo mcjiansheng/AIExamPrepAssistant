@@ -2,7 +2,7 @@
 
 鸿蒙原生客户端，按 `client/`（TypeScript + React + Vite 蓝本）和 `docs/设计/产品v1/`（特别是 `08-工程与服务端.md`、`10-前端设计逻辑与交互准则.md`）逐页移植。Stage 模型，API 22（HarmonyOS 6.0.2），严格模式 ArkTS，状态管理 ArkUI V2（`@ComponentV2` / `@ObservedV2` / `@Trace`）。设备类型：phone / tablet / 2in1。
 
-当前状态：全部页面和交互已写完，**已用本机 DevEco Studio 26.0.1.450 编译通过**（产出 `entry/build/default/outputs/default/entry-default-unsigned.hap`，未签名）；尚未在模拟器运行（缺模拟器系统镜像和签名配置）。
+已在 DevEco Studio 6.1.1 的 Pura 90 模拟器上验证登录、学习、快练、日程和助手撤销。详见[手机模拟器测试记录](../docs/实施记录/2026-12-22-鸿蒙手机模拟器测试.md)。
 
 ## 目录
 
@@ -39,17 +39,18 @@ harmony/
 
 需要 DevEco Studio（项目目标 `targetSdkVersion` / `compatibleSdkVersion` 为 HarmonyOS 6.0.2 / API 22；2026-12-22 用 DevEco Studio 26.0.1.450 自带的 HarmonyOS 26.0.1 / API 26 SDK 编译通过）和随附的 `ohpm`、`hvigorw`。
 
-1. 用 DevEco Studio 打开 `harmony/` 目录，等待 Sync 完成（`ohpm install`）。
-2. 命令行构建（第一次跑通后把实际命令替换到 `AGENTS.md`）：
+1. 在英文路径下用 DevEco Studio 打开 `harmony/`，等待 Sync 完成。本机 6.1.1 的 hvigor 遇到中文工程路径会报 00306003。
+2. 在设备管理器中下载 HarmonyOS 6.1.1 手机镜像并启动 Pura 90。
+3. 按下文启动服务端。配置好 [DevEco 命令行环境](../docs/实施记录/2026-12-22-鸿蒙手机模拟器测试.md) 后，在 `harmony/` 目录执行以下命令。只连接一台模拟器时可以省略设备编号。
 
+   ```sh
+   ohpm install && hvigorw assembleHap -p buildMode=debug --no-daemon
+   hdc rport tcp:8765 tcp:8765
+   hdc install -r entry/build/default/outputs/default/entry-default-unsigned.hap
+   hdc shell aa start -b com.fullgrid.app -a EntryAbility
    ```
-   ohpm install
-   hvigorw assembleHap -p buildMode=debug
-   ```
 
-   在 Git Bash 等命令行里手动构建时，需要让 DevEco 的 `tools/node`、`tools/ohpm/bin`、`tools/hvigor/bin` 在 `PATH` 中，并设置 `DEVECO_SDK_HOME` 指向 DevEco 的 `sdk` 目录（例如 `D:\DevEco\DevEco Studio\sdk`）。产物是未签名 HAP：`build-profile.json5` 没有配置 `signingConfigs`，装到模拟器或真机前要在 DevEco 里配置签名。
-
-3. 在 DevEco 的 Device Manager 里启动手机模拟器，选择 `entry` 点 Run。
+Pura 90（API 24）实测可安装未签名的调试包。工程没有配置真机签名。
 
 ### 连接服务端
 
@@ -59,13 +60,7 @@ harmony/
 python -m server.v1 --mock-model
 ```
 
-应用启动后在「我的 → 数据 → 服务端地址」填写地址（默认 `http://127.0.0.1:8765/api/v1`，保存后立即生效）：
-
-- 模拟器访问电脑上的服务端：一般是 `http://10.0.2.2:8765/api/v1`；不通时改用电脑局域网 IP。
-- 真机：填电脑局域网 IP（如 `http://192.168.1.20:8765/api/v1`），服务端监听地址和电脑防火墙要放行 8765 端口。
-- 开发模式演示账号 `13800000000`，随机验证码在登录页显示（同 `client/README.md`）。
-
-`module.json5` 只申请了 `ohos.permission.INTERNET`。明文 HTTP 如果被目标 SDK 拦截，需要补网络安全配置（未验证）。
+模拟器通过 `hdc rport` 连接本机服务端，保留默认地址 `http://127.0.0.1:8765/api/v1` 即可。开发模式可用演示账号 `13800000000`，验证码在登录页显示。登录后可在「我的 → 数据 → 服务端地址」修改地址。
 
 ### 重新生成资源
 
@@ -97,7 +92,8 @@ node scripts/app_icon.mjs
 ## 验证状态
 
 - 构建（`ohpm install`、`hvigorw assembleHap -p buildMode=debug --no-daemon`）：**通过**（2026-12-22，DevEco Studio 26.0.1.450，编译 SDK HarmonyOS 26.0.1.130 / API 26，`BUILD SUCCESSFUL`，产出未签名 HAP 约 4.1 MB；ArkTS 警告 13 条，为异常未显式处理与 `getContext` 已废弃，无错误）。
-- 模拟器运行与截图（`local/证据/`）：**未验证**。本机 `DevEco Studio/tools/emulator` 有模拟器程序，但 `sdk/system-image` 下没有系统镜像，需要在 Device Manager 里下载；且 `build-profile.json5` 未配置签名。
+- 手机模拟器走查通过（DevEco Studio 6.1.1，Pura 90，HarmonyOS 6.1.1，API 24）。本机截图在 `local/证据/DevEco-20261222/`。
+
 - 真机：**未在真机验证**（没有真机）。
 - 编译期已修正的 ArkTS 严格模式问题：`Record`/`Json` 对象字面量键名改为字符串引号；与系统组件同名的自定义组件改名为 `RichTxt` / `NumStepper` / `ItemRow`；与 `CustomComponent` 同名属性改为 `dim` / `btnSize` / `txtAlign` / `barHeight` / `boxHeight` / `zoom` / `chartHeight` 等；`Course.readiness` 类型改为 `CourseReadiness { mastered, total }`；`rcp.Response.toString()` 可空判断；`ClickEffectLevel.NONE` 改为 `LIGHT`；`@Builder` 内补 `this.`。
 - `harmony/` 之外未改接口、schema、依赖清单或 CI。

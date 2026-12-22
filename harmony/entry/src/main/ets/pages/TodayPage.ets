@@ -2,7 +2,7 @@
 import { Countdown, Course, Task, TaskProgress, Today } from '../model/Types';
 import { notifications as apiNotifications, courses as apiCourses, today as apiToday, updateTask } from '../api/Api';
 import { Json } from '../api/Http';
-import { applyChange, breakpoint, ContextChip, data, errorText, isCompactBp, nav, PageContext, ui } from '../store/Stores';
+import { applyChange, breakpoint, data, errorText, isCompactBp, nav, ui } from '../store/Stores';
 import { str } from '../common/Strings';
 import { addDaysIso, longDate } from '../common/Format';
 import { ErrorView, fsOf, gutter, Icon, IconBtn, lhOf, Notice, Skeleton } from '../ui/Kit';
@@ -40,10 +40,6 @@ export struct TodayPage {
   private loaded = false;
 
   aboutToAppear(): void {
-    const ctx = new PageContext();
-    ctx.route = '/';
-    ctx.chips = [new ContextChip('route', str.todayTitle)];
-    ui.setContext(ctx);
     void this.load(true);
     this.sub = data.subscribe(['today', 'courses', 'notifications'], () => {
       void this.load(false);

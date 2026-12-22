@@ -211,6 +211,9 @@ export class UiStore {
     state.expires_at = undo.expires_at;
     state.key = this.seq;
     this.undo = state;
+    setTimeout(() => {
+      if (this.undo?.key === state.key) this.clearUndo();
+    }, 5000);
   }
 
   clearUndo(): void {

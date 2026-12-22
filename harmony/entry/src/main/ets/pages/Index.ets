@@ -279,52 +279,48 @@ struct Index {
 
   @Builder
   overlays() {
-    Stack() {
-      if (ui.offline) {
-        Column() {
-          Row({ space: 6 }) {
-            Icon({ name: 'offline', dim: 14, tone: 'warning' })
-            Text(str.stateOffline)
-              .fontSize(fsOf('caption'))
-              .fontColor($r('app.color.warning'))
-          }
-          .width('100%')
-          .padding({ top: 6, bottom: 6 })
-          .justifyContent(FlexAlign.Center)
-          .backgroundColor($r('app.color.warning_soft'))
-          Row().layoutWeight(1)
+    if (ui.offline) {
+      Column() {
+        Row({ space: 6 }) {
+          Icon({ name: 'offline', dim: 14, tone: 'warning' })
+          Text(str.stateOffline)
+            .fontSize(fsOf('caption'))
+            .fontColor($r('app.color.warning'))
         }
         .width('100%')
-        .height('100%')
-        .hitTestBehavior(HitTestMode.Transparent)
-      }
-
-      Column({ space: 8 }) {
+        .padding({ top: 6, bottom: 6 })
+        .justifyContent(FlexAlign.Center)
+        .backgroundColor($r('app.color.warning_soft'))
         Row().layoutWeight(1)
-        if (ui.undo !== null) {
-          this.undoBar(ui.undo)
-        }
-        ForEach(ui.toasts, (t: ToastItem) => {
-          this.toastRow(t)
-        }, (t: ToastItem) => `toast-${t.id}`)
       }
       .width('100%')
       .height('100%')
-      .padding({ left: 16, right: 16, bottom: 76 })
       .hitTestBehavior(HitTestMode.Transparent)
+    }
 
-      if (ui.loginOpen) {
-        this.loginSheet()
+    Column({ space: 8 }) {
+      Row().layoutWeight(1)
+      if (ui.undo !== null) {
+        this.undoBar(ui.undo)
       }
-      if (ui.connectOpen) {
-        this.connectSheet()
-      }
-      if (ui.estimateOpen) {
-        this.estimateSheet()
-      }
+      ForEach(ui.toasts, (t: ToastItem) => {
+        this.toastRow(t)
+      }, (t: ToastItem) => `toast-${t.id}`)
     }
     .width('100%')
     .height('100%')
+    .padding({ left: 16, right: 16, bottom: 76 })
+    .hitTestBehavior(HitTestMode.Transparent)
+
+    if (ui.loginOpen) {
+      this.loginSheet()
+    }
+    if (ui.connectOpen) {
+      this.connectSheet()
+    }
+    if (ui.estimateOpen) {
+      this.estimateSheet()
+    }
   }
 
   @Builder

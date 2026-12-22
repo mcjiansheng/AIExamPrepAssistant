@@ -313,6 +313,12 @@ export struct AssistantPanel {
     return d !== null ? d.messages : [];
   }
 
+  messageKey(m: Message): string {
+    // 撤销或确认操作会更新原消息的卡片，消息 ID 保持不变。
+    const cards = m.cards.map((c: Card) => `${c.id}:${c.state}`).join(',');
+    return `m-${m.id}-${cards}`;
+  }
+
   messagesVersion(): string {
     return `${this.activeId}-${this.messages().length}`;
   }
@@ -914,7 +920,7 @@ export struct AssistantPanel {
           }
           ForEach(this.messages(), (m: Message) => {
             this.messageView(m)
-          }, (m: Message) => `m-${m.id}`)
+          }, (m: Message) => this.messageKey(m))
           if (this.chat.pending !== null) {
             this.userBubble(this.chat.pending.text)
           }
