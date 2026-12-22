@@ -320,8 +320,9 @@ export struct CourseCard {
           .alignItems(VerticalAlign.Bottom)
         }
         Row() {
-          IconBtn({ icon: 'more', btnSize: 'md', label: str.actionMore, onTap: () => {} })
+          IconBtn({ icon: 'more', btnSize: 'md', label: str.actionMore })
         }
+        .hitTestBehavior(HitTestMode.Block)
         .bindMenu(this.menuItems())
       }
       .width('100%')

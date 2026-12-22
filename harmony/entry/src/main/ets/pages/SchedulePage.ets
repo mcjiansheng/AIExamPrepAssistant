@@ -224,9 +224,12 @@ export struct SchedulePage {
               value: this.settings.intensity,
               onChange: (v: string) => this.setIntensity(v),
             })
+            .layoutWeight(1)
           }
+          .width('100%')
+          .constraintSize({ maxWidth: 340 })
           .alignItems(VerticalAlign.Center)
-          .margin({ right: 16, bottom: 8 })
+          .margin({ bottom: 8 })
 
           Row() {
             Btn({

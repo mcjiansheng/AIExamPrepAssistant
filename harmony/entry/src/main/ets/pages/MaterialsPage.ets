@@ -320,8 +320,9 @@ export struct MaterialsPage {
                 .fontColor($r('app.color.text_secondary'))
                 .layoutWeight(1)
               Row() {
-                IconBtn({ icon: 'edit', btnSize: 'sm', bg: 'none', label: str.actionChange, onTap: () => {} })
+                IconBtn({ icon: 'edit', btnSize: 'sm', bg: 'none', label: str.actionChange })
               }
+              .hitTestBehavior(HitTestMode.Block)
               .bindMenu(this.decisionMenu(m))
             }
             .width('100%')
@@ -332,8 +333,9 @@ export struct MaterialsPage {
         .alignItems(HorizontalAlign.Start)
 
         Row() {
-          IconBtn({ icon: 'more', btnSize: 'sm', bg: 'none', label: str.actionMore, onTap: () => {} })
+          IconBtn({ icon: 'more', btnSize: 'sm', bg: 'none', label: str.actionMore })
         }
+        .hitTestBehavior(HitTestMode.Block)
         .bindMenu(this.rowMenu(m))
       }
       .width('100%')

@@ -402,8 +402,9 @@ export struct FocusPage {
       .alignItems(HorizontalAlign.Start)
 
       Row() {
-        IconBtn({ icon: 'more', btnSize: 'sm', bg: 'none', label: str.actionMore, onTap: () => {} })
+        IconBtn({ icon: 'more', btnSize: 'sm', bg: 'none', label: str.actionMore })
       }
+      .hitTestBehavior(HitTestMode.Block)
       .bindMenu(this.fragmentMenu(f))
     }
     .width('100%')

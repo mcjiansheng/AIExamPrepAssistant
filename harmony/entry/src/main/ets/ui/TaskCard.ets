@@ -170,8 +170,9 @@ export struct TaskCard {
 
       if (this.menu.length > 0) {
         Row() {
-          IconBtn({ icon: 'more', btnSize: 'md', label: this.labelMore, onTap: () => {} })
+          IconBtn({ icon: 'more', btnSize: 'md', label: this.labelMore })
         }
+        .hitTestBehavior(HitTestMode.Block)
         .bindMenu(this.menuItems())
       }
 

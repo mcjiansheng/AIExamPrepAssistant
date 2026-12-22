@@ -361,8 +361,9 @@ export struct KpPage {
         },
       })
       Row() {
-        IconBtn({ icon: 'more', label: str.actionMore, onTap: () => {} })
+        IconBtn({ icon: 'more', label: str.actionMore })
       }
+      .hitTestBehavior(HitTestMode.Block)
       .bindMenu(this.menuItems())
     }
     .width('100%')

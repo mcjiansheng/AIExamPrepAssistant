@@ -1,7 +1,7 @@
 // 应用外壳：侧栏（xl）、窄栏（lg/md）、底部标签（sm 及以下）、顶部 Navigation 路由表、助手停靠区 / 抽屉。
 import { notifications as apiNotifications, courses as apiCourses } from '../api/Api';
 import { Course } from '../model/Types';
-import { breakpoint, data, isCompactBp, nav, session, ui } from '../store/Stores';
+import { breakpoint, ContextChip, data, isCompactBp, nav, PageContext, session, ui } from '../store/Stores';
 import { str } from '../common/Strings';
 import { AssistantPanel } from '../features/assistant/AssistantPanel';
 import { Btn, CourseDot, fsOf, Icon, IconBtn, lhOf } from '../ui/Kit';
@@ -570,6 +570,14 @@ export struct AppShell {
           .hideTitleBar(true)
           .mode(NavigationMode.Stack)
           .navDestination(this.pageMap)
+          .onNavBarStateChange((visible: boolean) => {
+            if (!visible) return;
+            // Navigation 会保留今天页，返回时不会再次触发 aboutToAppear。
+            const ctx = new PageContext();
+            ctx.route = '/';
+            ctx.chips = [new ContextChip('route', str.todayTitle)];
+            ui.setContext(ctx);
+          })
           .layoutWeight(1)
           .width('100%')
 
